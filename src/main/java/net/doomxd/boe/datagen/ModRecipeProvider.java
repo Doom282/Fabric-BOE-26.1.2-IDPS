@@ -9,9 +9,11 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CookingBookCategory;
 import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.level.block.Blocks;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -50,11 +52,10 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 
 
                 shaped(RecipeCategory.MISC, ModBlocks.ELSEWHERE_BARRIER.asItem())
-                        .pattern("RLR")
-                        .pattern("LLL")
-                        .pattern("RLR")
-                        .define('L', ModBlocks.ELSEWHERE_WOOD_PLANKS.asItem() )
-                        .define('R', ModItems.LESOLITE)
+                        .pattern("RL")
+                        .pattern("LR")
+                        .define('L', ModItems.LESOLITE)
+                        .define('R', ItemTags.STONE_BRICKS)
                         .unlockedBy(getHasName(ModItems.LESOLITE), has(ModItems.LESOLITE))
                         .group("barrier")
                         .save(output);
