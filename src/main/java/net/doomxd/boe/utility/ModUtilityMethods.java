@@ -11,6 +11,8 @@ import net.minecraft.world.entity.LivingEntity;
 
 public class ModUtilityMethods {
 
+    public static int SHIFTED_SKY = -2894893;
+
     public static void fade(LivingEntity player)
     {
         MobEffectInstance woozy = new MobEffectInstance(MobEffects.DARKNESS, 60, 12, false, false);

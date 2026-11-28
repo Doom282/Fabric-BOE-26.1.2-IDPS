@@ -3,6 +3,7 @@ package net.doomxd.boe.mixin;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import net.doomxd.boe.attachment.ModAttachments;
 import net.doomxd.boe.effect.ModEffects;
+import net.doomxd.boe.utility.ModUtilityMethods;
 import net.minecraft.client.Camera;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.fog.FogRenderer;
@@ -23,7 +24,7 @@ abstract class FogRendererMixin {
             {
                 if(livingEntity.hasEffect(ModEffects.SHIFTED))
                 {
-                  return -47872;
+                  return ModUtilityMethods.SHIFTED_SKY;
                }
             }
         }

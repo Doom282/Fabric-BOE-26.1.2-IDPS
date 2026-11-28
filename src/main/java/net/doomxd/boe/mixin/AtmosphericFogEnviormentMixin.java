@@ -2,6 +2,7 @@ package net.doomxd.boe.mixin;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import net.doomxd.boe.attachment.ModAttachments;
+import net.doomxd.boe.utility.ModUtilityMethods;
 import net.minecraft.client.Camera;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.fog.environment.AtmosphericFogEnvironment;
@@ -18,7 +19,7 @@ abstract class AtmosphericFogEnviormentMixin {
             if(livingEntity.hasAttached(ModAttachments.IS_SHIFTED))
                 if(Boolean.TRUE.equals(livingEntity.getAttached(ModAttachments.IS_SHIFTED)))
                 {
-                    return -47872;
+                    return ModUtilityMethods.SHIFTED_SKY;
                 }
         }
         return original;

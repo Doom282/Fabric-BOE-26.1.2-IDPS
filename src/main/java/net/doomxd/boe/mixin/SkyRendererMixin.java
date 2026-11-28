@@ -1,6 +1,7 @@
 package net.doomxd.boe.mixin;
 
 import net.doomxd.boe.effect.ModEffects;
+import net.doomxd.boe.utility.ModUtilityMethods;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -30,7 +31,7 @@ abstract class SkyRendererMixin {
             }
             else if (Minecraft.getInstance().player.hasEffect(ModEffects.SHIFTED))
             {
-                state.skyColor =-47872;
+                state.skyColor = ModUtilityMethods.SHIFTED_SKY;
             }
         }
     }
