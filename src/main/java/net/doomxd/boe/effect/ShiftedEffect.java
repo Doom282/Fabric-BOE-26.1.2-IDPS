@@ -1,6 +1,7 @@
 package net.doomxd.boe.effect;
 
 import net.doomxd.boe.attachment.ModAttachments;
+import net.doomxd.boe.datagen.ModDamageTypes;
 import net.doomxd.boe.timer.ModAddEffectTimer;
 import net.doomxd.boe.utility.ModUtilityMethods;
 import net.minecraft.core.particles.ParticleOptions;
@@ -70,7 +71,7 @@ public class ShiftedEffect extends MobEffect {
             }
             else
             {
-                player.hurtServer(serverLevel, mob.damageSources().wither(), 3.5f);
+                player.hurtServer(serverLevel, ModDamageTypes.create(player.level(), ModDamageTypes.FRAY), 3.5f);
             }
         }
         return super.applyEffectTick(serverLevel, mob, amplification);
@@ -88,7 +89,7 @@ public class ShiftedEffect extends MobEffect {
                     if (player.experienceLevel < 3
                     ) {
                         player.giveExperiencePoints(90);
-                        player.hurtServer(player.level(), player.damageSources().genericKill(), 10f);
+                        player.hurtServer(player.level(), ModDamageTypes.create(entity.level(), ModDamageTypes.FRAY), 10f);
                     }
                 }
             }

@@ -1,5 +1,6 @@
 package net.doomxd.boe.effect;
 
+import net.doomxd.boe.datagen.ModDamageTypes;
 import net.doomxd.boe.timer.ModAddEffectTimer;
 import net.doomxd.boe.utility.ModUtilityMethods;
 import net.minecraft.core.particles.ParticleOptions;
@@ -60,7 +61,7 @@ public class FrayingEffect extends MobEffect {
     @Override
     public void onEffectRemoved(MobEffectInstance effectInstance, LivingEntity entity) {
         if(entity.level() instanceof ServerLevel lvl) {
-            entity.hurtServer(lvl, entity.damageSources().wither(), effectInstance.getAmplifier()+1);
+            entity.hurtServer(lvl, ModDamageTypes.create(entity.level(), ModDamageTypes.FRAY), effectInstance.getAmplifier()+1);
             lvl.playSound(null, entity.blockPosition(), SoundEvents.GLASS_BREAK, SoundSource.PLAYERS, 0.5F, 1F);
             entity.addEffect(new MobEffectInstance(ModEffects.SHIFTED, 25, 0, false, true));
             ModUtilityMethods.fadeWithout(entity);

@@ -19,6 +19,9 @@
   "block.beyond_ones_eyes.elsewhere_wood_sapling": "Elsewhere Wood Sapling",
   "block.beyond_ones_eyes.potted_elsewhere_wood_sapling": "Potted Elsewhere Wood Sapling",
 
+  "death.attack.fray": "%s was unwound",
+  "death.attack.fray.player": "%s unwound by %s",
+
   "effect.beyond_ones_eyes.opened_eyes":"Opened Eyes",
   "effect.beyond_ones_eyes.shifted":"Shifted",
   "effect.beyond_ones_eyes.fraying":"Fraying",
