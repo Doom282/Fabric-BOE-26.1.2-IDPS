@@ -1,11 +1,14 @@
 package net.doomxd.boe.datagen;
 
+import net.doomxd.boe.BeyondOnesEyes;
 import net.doomxd.boe.enchantment.ModEnchantmentEffects;
 import net.doomxd.boe.enchantment.custom.ImbuedLensEnchantmentEffect;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricDynamicRegistryProvider;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.Registry;
 import net.minecraft.core.RegistrySetBuilder;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
@@ -41,9 +44,7 @@ public class ModEnchantmentEffectsProvider extends FabricDynamicRegistryProvider
                                         Enchantment.dynamicCost(1, 15), // Same as the other dynamic cost, but for the maximum instead
                                         5, // The cost to apply the enchantment in an anvil, in levels
                                         EquipmentSlotGroup.HAND // The slot types in which this enchantment will be able to apply its effects
-                                )
-                        )
-        );
+                                )));
     }
 
     public void buildRegistry(RegistrySetBuilder registryBuilder) {

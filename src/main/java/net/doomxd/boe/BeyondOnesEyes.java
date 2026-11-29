@@ -4,6 +4,7 @@ import net.doomxd.boe.attachment.ModAttachments;
 import net.doomxd.boe.attribute.ModAttributes;
 import net.doomxd.boe.block.ModBlocks;
 import net.doomxd.boe.block.entity.ModBlockEntities;
+import net.doomxd.boe.componet.ModComponents;
 import net.doomxd.boe.creativemodetab.ModCreativeModeTabs;
 import net.doomxd.boe.effect.ModEffects;
 import net.doomxd.boe.enchantment.ModEnchantmentEffects;
@@ -34,6 +35,7 @@ public class BeyondOnesEyes implements ModInitializer {
 		// Proceed with mild caution.
 
 		ModEnchantmentEffects.registerModEnchantmentEffects();
+		ModComponents.initialize();
 		ModCreativeModeTabs.registerModCreativeModeTabs();
 		ModItems.registerModItems();
 		ModBlocks.registerModBlocks();
