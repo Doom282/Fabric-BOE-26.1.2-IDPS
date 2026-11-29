@@ -22,6 +22,8 @@
   "death.attack.fray": "%s was unwound",
   "death.attack.fray.player": "%s unwound by %s",
 
+  "enchantment.beyond_ones_eyes.imbued_lens": "Imbued Lens",
+
   "effect.beyond_ones_eyes.opened_eyes":"Opened Eyes",
   "effect.beyond_ones_eyes.shifted":"Shifted",
   "effect.beyond_ones_eyes.fraying":"Fraying",

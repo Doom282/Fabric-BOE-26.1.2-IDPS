@@ -1,6 +1,7 @@
 package net.doomxd.boe;
 
 import net.doomxd.boe.datagen.*;
+import net.doomxd.boe.enchantment.ModEnchantmentEffects;
 import net.doomxd.boe.worldgen.ModConfiguredFeatures;
 import net.doomxd.boe.worldgen.ModPlacedFeatures;
 import net.fabricmc.fabric.api.datagen.v1.DataGeneratorEntrypoint;
@@ -19,6 +20,8 @@ public class BeyondOnesEyesDataGenerator implements DataGeneratorEntrypoint {
 		pack.addProvider(ModLootTableProvider::new);
 		pack.addProvider(ModRecipeProvider::new);
 		pack.addProvider(ModRegistryDataProvider::new);
+		pack.addProvider(ModAdvancementsProvider::new);
+		pack.addProvider(ModEnchantmentEffectsProvider::new);
 	}
 
 	@Override
@@ -26,5 +29,6 @@ public class BeyondOnesEyesDataGenerator implements DataGeneratorEntrypoint {
 		registryBuilder.add(Registries.CONFIGURED_FEATURE, ModConfiguredFeatures::bootstrap);
 		registryBuilder.add(Registries.PLACED_FEATURE, ModPlacedFeatures::bootstrap);
 		registryBuilder.add(Registries.DAMAGE_TYPE, ModDamageTypes::bootstrap);
+		registryBuilder.add(Registries.ENCHANTMENT, ModEnchantmentEffectsProvider::bootstrap);
 	}
 }

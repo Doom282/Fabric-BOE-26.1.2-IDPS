@@ -6,6 +6,7 @@ import net.doomxd.boe.block.ModBlocks;
 import net.doomxd.boe.block.entity.ModBlockEntities;
 import net.doomxd.boe.creativemodetab.ModCreativeModeTabs;
 import net.doomxd.boe.effect.ModEffects;
+import net.doomxd.boe.enchantment.ModEnchantmentEffects;
 import net.doomxd.boe.item.ModItems;
 import net.doomxd.boe.networking.ModPackets;
 import net.doomxd.boe.timer.ModAddEffectTimer;
@@ -32,6 +33,7 @@ public class BeyondOnesEyes implements ModInitializer {
 		// However, some things (like resources) may still be uninitialized.
 		// Proceed with mild caution.
 
+		ModEnchantmentEffects.registerModEnchantmentEffects();
 		ModCreativeModeTabs.registerModCreativeModeTabs();
 		ModItems.registerModItems();
 		ModBlocks.registerModBlocks();
