@@ -14,6 +14,11 @@ public class ModWorldGeneration {
         // BiomeModifications.addFeature(BiomeSelectors.includeByKey(Biomes.DEEP_OCEAN, Biomes.BADLANDS),
         //         GenerationStep.Decoration.UNDERGROUND_ORES, ModPlacedFeatures.OVERWORLD_FLUORITE_ORE_PLACED_KEY);
 
+
+        BiomeModifications.addFeature(
+                BiomeSelectors.includeByKey(Biomes.SNOWY_BEACH, Biomes.SNOWY_PLAINS, Biomes.ICE_SPIKES, Biomes.TAIGA, Biomes.MEADOW, Biomes.STONY_PEAKS, Biomes.STONY_SHORE),
+                GenerationStep.Decoration.VEGETAL_DECORATION, ModPlacedFeatures.FRAYGLASS_PLACED_KEY);
+
         BiomeModifications.addFeature(BiomeSelectors.includeByKey(Biomes.PLAINS, Biomes.MEADOW, Biomes.STONY_PEAKS, Biomes.STONY_SHORE),
                 GenerationStep.Decoration.VEGETAL_DECORATION, ModPlacedFeatures.ELSEWOOD_PLACED_KEY);
 

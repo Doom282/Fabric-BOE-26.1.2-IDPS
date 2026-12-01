@@ -7,6 +7,7 @@ import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.util.valueproviders.ConstantInt;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
@@ -16,7 +17,9 @@ import net.minecraft.world.level.levelgen.feature.configurations.OreConfiguratio
 import net.minecraft.world.level.levelgen.feature.configurations.TreeConfiguration;
 import net.minecraft.world.level.levelgen.feature.featuresize.TwoLayersFeatureSize;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.BlobFoliagePlacer;
+import net.minecraft.world.level.levelgen.feature.foliageplacers.CherryFoliagePlacer;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
+import net.minecraft.world.level.levelgen.feature.trunkplacers.DarkOakTrunkPlacer;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.ForkingTrunkPlacer;
 import net.minecraft.world.level.levelgen.structure.templatesystem.RuleTest;
 import net.minecraft.world.level.levelgen.structure.templatesystem.TagMatchTest;
@@ -25,6 +28,7 @@ import java.util.List;
 
 public class ModConfiguredFeatures {
 
+    public static final ResourceKey<ConfiguredFeature<?, ?>> FRAYGLASS_WOOD_KEY = registerKey("frayglass_wood_key");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ELSEWHERE_WOOD_KEY = registerKey("elsewhere_wood_key");
     public static final ResourceKey<ConfiguredFeature<?, ?>> OVERWORLD_LESOLITE_ORE = registerKey("overworld_lesolite_ore");
     public static void bootstrap(BootstrapContext<ConfiguredFeature<?, ?>> context) {
@@ -44,7 +48,35 @@ public class ModConfiguredFeatures {
                 new ForkingTrunkPlacer(4, 1,2),
                 BlockStateProvider.simple(ModBlocks.ELSEWHERE_LEAVES),
                 new BlobFoliagePlacer(UniformInt.of(2,3), UniformInt.of(2,2), 2),
-                new TwoLayersFeatureSize(1, 0, 2), TreeConfiguration.defaultPlaceBelowTreeTrunkProvider(context.lookup(Registries.BIOME))).ignoreVines().build());}
+                new TwoLayersFeatureSize(1, 0, 2), TreeConfiguration.defaultPlaceBelowTreeTrunkProvider(context.lookup(Registries.BIOME))).ignoreVines().build());
+
+
+
+        register(context, FRAYGLASS_WOOD_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
+                BlockStateProvider.simple(ModBlocks.FRAYGLASS_WILLOW_LOG),
+                new DarkOakTrunkPlacer(7, 1, 2),
+                BlockStateProvider.simple(ModBlocks.FRAYGLASS_LEAVES),
+                new CherryFoliagePlacer(ConstantInt.of(4), ConstantInt.of(0),
+                        ConstantInt.of(5), 0.25F,
+                        0.5F, 0.16666667F,
+                        0.33333334F),
+                new TwoLayersFeatureSize(1, 0, 2),TreeConfiguration.defaultPlaceBelowTreeTrunkProvider(context.lookup(Registries.BIOME))).ignoreVines().build());
+
+
+
+
+
+
+
+
+
+
+
+
+    }
+
+
+
 
     /**
 

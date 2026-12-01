@@ -24,6 +24,8 @@ public class ModPlacedFeatures {
     // CF Placed down in the world
     // How placed, how many placed, where placed.
 
+
+    public static final ResourceKey<PlacedFeature> FRAYGLASS_PLACED_KEY = registerKey("frayglass_placed");
     public static final ResourceKey<PlacedFeature> ELSEWOOD_PLACED_KEY = registerKey("elsewood_placed");
     public static final ResourceKey<PlacedFeature> OVERWORLD_LESOLITE_ORE_PLACED_KEY = registerKey("lesolite_ore_placed");
 
@@ -36,7 +38,16 @@ public class ModPlacedFeatures {
 
         register(context, ELSEWOOD_PLACED_KEY, configuredFeatures.getOrThrow(ModConfiguredFeatures.ELSEWHERE_WOOD_KEY),
                 VegetationPlacements.treePlacement(PlacementUtils.countExtra(3, 0.1f, 2),
-                        ModBlocks.ELSEWHERE_WOOD_SAPLING));}
+                        ModBlocks.ELSEWHERE_WOOD_SAPLING));
+
+
+        register(context, FRAYGLASS_PLACED_KEY, configuredFeatures.getOrThrow(ModConfiguredFeatures.FRAYGLASS_WOOD_KEY),
+                VegetationPlacements.treePlacement(PlacementUtils.countExtra(0, 0.05f, 1 )));
+
+
+    }
+
+
 
     private static ResourceKey<PlacedFeature> registerKey(String name) {
         return ResourceKey.create(Registries.PLACED_FEATURE, Identifier.fromNamespaceAndPath(BeyondOnesEyes.MOD_ID, name));
