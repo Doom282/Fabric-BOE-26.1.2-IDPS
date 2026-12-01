@@ -23,6 +23,8 @@ public class ModCreativeModeTabs {
                 output.accept(ModBlocks.ELSEWHERE_WOOD_PLANKS);
                 output.accept(ModBlocks.ELSEWHERE_WOOD);
                 output.accept(ModBlocks.ELSEWHERE_LEAVES);
+                output.accept(ModBlocks.FRAYGLASS_WILLOW_SAPLING);
+                output.accept(ModBlocks.GILDED_FRAYGLASS_WILLOW_SAPLING);
                 output.accept(ModBlocks.ELSEWHERE_WOOD_SAPLING);
                 output.accept(ModBlocks.ELSEWHERE_BARRIER);
                 output.accept(ModBlocks.FRAYGLASS_LEAVES);

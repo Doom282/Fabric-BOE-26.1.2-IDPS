@@ -29,6 +29,9 @@ public class ModModelProvider extends FabricModelProvider {
         blockModelGenerators.woodProvider(ModBlocks.FRAYGLASS_WILLOW_LOG).log(ModBlocks.FRAYGLASS_WILLOW_LOG).wood(ModBlocks.FRAYGLASS_WILLOW_WOOD);
         blockModelGenerators.woodProvider(ModBlocks.GILDED_FRAYGLASS_WILLOW_LOG).log(ModBlocks.GILDED_FRAYGLASS_WILLOW_LOG).wood(ModBlocks.GILDED_FRAYGLASS_WILLOW_WOOD);
 
+        blockModelGenerators.createPlantWithDefaultItem(ModBlocks.FRAYGLASS_WILLOW_SAPLING,
+                ModBlocks.POTTED_FRAYGLASS_WILLOW_SAPLING, BlockModelGenerators.PlantType.NOT_TINTED);
+
         blockModelGenerators.createPlantWithDefaultItem(ModBlocks.ELSEWHERE_WOOD_SAPLING,
                 ModBlocks.POTTED_ELSEWHERE_WOOD_SAPLING, BlockModelGenerators.PlantType.NOT_TINTED);
 

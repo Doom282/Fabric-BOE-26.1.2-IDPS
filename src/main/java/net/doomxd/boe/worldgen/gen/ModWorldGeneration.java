@@ -16,8 +16,13 @@ public class ModWorldGeneration {
 
 
         BiomeModifications.addFeature(
-                BiomeSelectors.includeByKey(Biomes.SNOWY_BEACH, Biomes.SNOWY_PLAINS, Biomes.ICE_SPIKES, Biomes.TAIGA, Biomes.MEADOW, Biomes.STONY_PEAKS, Biomes.STONY_SHORE),
+                BiomeSelectors.includeByKey(Biomes.SNOWY_BEACH, Biomes.SNOWY_PLAINS, Biomes.ICE_SPIKES, Biomes.STONY_PEAKS, Biomes.STONY_SHORE, Biomes.SNOWY_SLOPES),
                 GenerationStep.Decoration.VEGETAL_DECORATION, ModPlacedFeatures.FRAYGLASS_PLACED_KEY);
+
+        BiomeModifications.addFeature(
+                BiomeSelectors.includeByKey(Biomes.SNOWY_BEACH, Biomes.SNOWY_PLAINS, Biomes.ICE_SPIKES, Biomes.STONY_PEAKS, Biomes.STONY_SHORE, Biomes.SNOWY_SLOPES),
+                GenerationStep.Decoration.VEGETAL_DECORATION, ModPlacedFeatures.GILDED_FRAYGLASS_PLACED_KEY);
+
 
         BiomeModifications.addFeature(BiomeSelectors.includeByKey(Biomes.PLAINS, Biomes.MEADOW, Biomes.STONY_PEAKS, Biomes.STONY_SHORE),
                 GenerationStep.Decoration.VEGETAL_DECORATION, ModPlacedFeatures.ELSEWOOD_PLACED_KEY);

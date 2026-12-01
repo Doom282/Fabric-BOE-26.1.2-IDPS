@@ -40,6 +40,8 @@ public class ModLootTableProvider extends FabricBlockLootSubProvider {
         dropWhenSilkTouch(ModBlocks.ELSEWHERE_LEAVES);
         dropSelf(ModBlocks.ELSEWHERE_WOOD_PLANKS);
         dropSelf(ModBlocks.ELSEWHERE_WOOD);
+        dropSelf(ModBlocks.FRAYGLASS_WILLOW_SAPLING);
+        dropSelf(ModBlocks.GILDED_FRAYGLASS_WILLOW_SAPLING);
         dropSelf(ModBlocks.ELSEWHERE_WOOD_SAPLING);
 
         //dropSelf(ModBlocks.ELSEWHERE_BARRIER);
@@ -48,6 +50,10 @@ public class ModLootTableProvider extends FabricBlockLootSubProvider {
         add(ModBlocks.ELSEWHERE_LEAVES,  createElsewhereLeavesDrops(ModBlocks.ELSEWHERE_LEAVES, ModBlocks.ELSEWHERE_WOOD_SAPLING, NORMAL_LEAVES_SAPLING_CHANCES));
         add(ModBlocks.LESOLITE_ORE, createManyOreDrops(ModBlocks.LESOLITE_ORE, ModItems.LESOLITE, 2, 3));
         add(ModBlocks.POTTED_ELSEWHERE_WOOD_SAPLING, block -> createPotFlowerItemTable(ModBlocks.ELSEWHERE_WOOD_SAPLING));
+
+        add(ModBlocks.POTTED_FRAYGLASS_WILLOW_SAPLING, block -> createPotFlowerItemTable(ModBlocks.FRAYGLASS_WILLOW_SAPLING));
+
+        add(ModBlocks.GILDED_POTTED_FRAYGLASS_WILLOW_SAPLING, block -> createPotFlowerItemTable(ModBlocks.GILDED_FRAYGLASS_WILLOW_SAPLING));
     }
 
     public LootTable.Builder createManyOreDrops(final Block block, Item item, float mindrops, float maxdrops) {

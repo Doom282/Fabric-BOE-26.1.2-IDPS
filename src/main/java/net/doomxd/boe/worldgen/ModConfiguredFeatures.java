@@ -28,6 +28,7 @@ import java.util.List;
 
 public class ModConfiguredFeatures {
 
+    public static final ResourceKey<ConfiguredFeature<?, ?>> GILDED_FRAYGLASS_WOOD_KEY = registerKey("gilded_frayglass_wood_key");
     public static final ResourceKey<ConfiguredFeature<?, ?>> FRAYGLASS_WOOD_KEY = registerKey("frayglass_wood_key");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ELSEWHERE_WOOD_KEY = registerKey("elsewhere_wood_key");
     public static final ResourceKey<ConfiguredFeature<?, ?>> OVERWORLD_LESOLITE_ORE = registerKey("overworld_lesolite_ore");
@@ -48,7 +49,8 @@ public class ModConfiguredFeatures {
                 new ForkingTrunkPlacer(4, 1,2),
                 BlockStateProvider.simple(ModBlocks.ELSEWHERE_LEAVES),
                 new BlobFoliagePlacer(UniformInt.of(2,3), UniformInt.of(2,2), 2),
-                new TwoLayersFeatureSize(1, 0, 2), TreeConfiguration.defaultPlaceBelowTreeTrunkProvider(context.lookup(Registries.BIOME))).ignoreVines().build());
+                new TwoLayersFeatureSize(1, 0, 2), BlockStateProvider.simple(Blocks.DIRT)
+                ).ignoreVines().build());
 
 
 
@@ -59,8 +61,19 @@ public class ModConfiguredFeatures {
                 new CherryFoliagePlacer(ConstantInt.of(4), ConstantInt.of(0),
                         ConstantInt.of(5), 0.25F,
                         0.5F, 0.16666667F,
-                        0.33333334F),
-                new TwoLayersFeatureSize(1, 0, 2),TreeConfiguration.defaultPlaceBelowTreeTrunkProvider(context.lookup(Registries.BIOME))).ignoreVines().build());
+                        0.33333334F), new TwoLayersFeatureSize(1, 0, 2),
+                BlockStateProvider.simple(Blocks.DIRT)).ignoreVines().build());
+
+
+        register(context, GILDED_FRAYGLASS_WOOD_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
+                BlockStateProvider.simple(ModBlocks.GILDED_FRAYGLASS_WILLOW_LOG),
+                new DarkOakTrunkPlacer(12, 1, 2),
+                BlockStateProvider.simple(ModBlocks.FRAYGLASS_LEAVES),
+                new CherryFoliagePlacer(ConstantInt.of(6), ConstantInt.of(0),
+                        ConstantInt.of(5), 0.25F,
+                        0.5F, 0.3F,
+                        0.5F), new TwoLayersFeatureSize(1, 0, 2),
+                BlockStateProvider.simple(Blocks.DIRT)).ignoreVines().build());
 
 
 

@@ -102,9 +102,29 @@ public class ModBlocks {
                     .sound(SoundType.AMETHYST).noOcclusion().ignitedByLava()
                     .isValidSpawn(Blocks::never).isSuffocating(Blocks::never).isViewBlocking(Blocks::never)));
 
+    //SAPLINGS
     public static final Block ELSEWHERE_WOOD_SAPLING = registerBlock("elsewhere_wood_sapling",
             properties -> new SaplingBlock(ModTreeGrowers.ELSEWHERE_WOOD, properties.mapColor(MapColor.PLANT)
                     .noOcclusion().randomTicks().instabreak().sound(SoundType.GRASS).pushReaction(PushReaction.DESTROY)));
+
+    public static final Block FRAYGLASS_WILLOW_SAPLING = registerBlock("frayglass_willow_sapling",
+            properties -> new SaplingBlock(ModTreeGrowers.FRAYGLASS_WILLOW, properties.mapColor(MapColor.PLANT)
+                    .noOcclusion().randomTicks().instabreak().sound(SoundType.GRASS).pushReaction(PushReaction.DESTROY)));
+
+
+    public static final Block POTTED_FRAYGLASS_WILLOW_SAPLING = registerBlockWithoutBlockItem("potted_frayglass_willow_sapling",
+            properties -> new SaplingBlock(ModTreeGrowers.FRAYGLASS_WILLOW, properties.mapColor(MapColor.PLANT)
+                    .noOcclusion().randomTicks().instabreak().sound(SoundType.GRASS).pushReaction(PushReaction.DESTROY)));
+
+    public static final Block GILDED_FRAYGLASS_WILLOW_SAPLING = registerBlock("gilded_frayglass_willow_sapling",
+            properties -> new SaplingBlock(ModTreeGrowers.GILDED_FRAYGLASS_WILLOW, properties.mapColor(MapColor.PLANT)
+                    .noOcclusion().randomTicks().instabreak().sound(SoundType.GRASS).pushReaction(PushReaction.DESTROY)));
+
+
+    public static final Block GILDED_POTTED_FRAYGLASS_WILLOW_SAPLING = registerBlockWithoutBlockItem("gilded_potted_frayglass_willow_sapling",
+            properties -> new SaplingBlock(ModTreeGrowers.GILDED_FRAYGLASS_WILLOW, properties.mapColor(MapColor.PLANT)
+                    .noOcclusion().randomTicks().instabreak().sound(SoundType.GRASS).pushReaction(PushReaction.DESTROY)));
+
 
     public static final Block POTTED_ELSEWHERE_WOOD_SAPLING = registerBlockWithoutBlockItem("potted_elsewhere_wood_sapling",
             properties -> new SaplingBlock(ModTreeGrowers.ELSEWHERE_WOOD, properties.mapColor(MapColor.PLANT)
@@ -141,13 +161,5 @@ public class ModBlocks {
     public static void registerModBlocks()
     {
         BeyondOnesEyes.LOGGER.info("Registering Mod Blocks for " + BeyondOnesEyes.MOD_ID);
-
-        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.NATURAL_BLOCKS).register(output -> {
-            output.accept(LESOLITE_ORE);
-            output.accept(ELSEWHERE_WOOD_PLANKS);
-            output.accept(ELSEWHERE_WOOD);
-            output.accept(ELSEWHERE_LEAVES);
-            output.accept(ELSEWHERE_WOOD_SAPLING);
-        });
     }
 }
