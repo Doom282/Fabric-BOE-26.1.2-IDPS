@@ -49,6 +49,8 @@ public class LenseItem extends Item {
 
     }
 
+
+
     public ItemStack finishUsingItem(final ItemStack itemStack, final Level level, final LivingEntity entity) {
         this.stopUsing(entity);
         entity.addEffect(see);

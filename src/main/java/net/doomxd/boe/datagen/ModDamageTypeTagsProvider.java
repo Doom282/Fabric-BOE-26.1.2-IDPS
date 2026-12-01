@@ -21,7 +21,6 @@ public class ModDamageTypeTagsProvider extends FabricTagsProvider<DamageType>{
 
     protected void addTags(final HolderLookup.Provider registries) {
         this.tag(DamageTypeTags.BYPASSES_ARMOR).add(ModDamageTypes.FRAY);
-        this.tag(DamageTypeTags.BYPASSES_INVULNERABILITY).add(ModDamageTypes.FRAY);
         this.tag(DamageTypeTags.BYPASSES_ENCHANTMENTS).add(ModDamageTypes.FRAY);
         this.tag(DamageTypeTags.BYPASSES_SHIELD).add(ModDamageTypes.FRAY);
         this.tag(DamageTypeTags.BYPASSES_RESISTANCE).add(ModDamageTypes.FRAY);
