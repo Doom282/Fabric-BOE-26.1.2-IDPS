@@ -45,13 +45,13 @@ public class ModPlacedFeatures {
 
 
         register(context, GILDED_FRAYGLASS_PLACED_KEY, configuredFeatures.getOrThrow(ModConfiguredFeatures.GILDED_FRAYGLASS_WOOD_KEY),
-                VegetationPlacements.treePlacement(PlacementUtils.countExtra(0, 0.1f, 1 )),
+                VegetationPlacements.treePlacement(PlacementUtils.countExtra(0, 0.2f, 2 ), ModBlocks.GILDED_FRAYGLASS_WILLOW_SAPLING),
                 ModBlocks.GILDED_FRAYGLASS_WILLOW_SAPLING);
 
         register(context, FRAYGLASS_PLACED_KEY, configuredFeatures.getOrThrow(ModConfiguredFeatures.FRAYGLASS_WOOD_KEY),
-                VegetationPlacements.treePlacement(PlacementUtils.countExtra(0, 0.2f, 2 )),
+                VegetationPlacements.treePlacement(PlacementUtils.countExtra(0, 0.2f, 2 ), ModBlocks.FRAYGLASS_WILLOW_SAPLING),
                 ModBlocks.FRAYGLASS_WILLOW_SAPLING);
-        //Tree will only spawn on blocks the sapling can be placed on
+        //Tree will only spawn on blocks the sapling can be placed on YOU NEED TWO PARAMS OF THE SAPLING TO DO THAT
 
 
     }
