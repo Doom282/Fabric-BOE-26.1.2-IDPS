@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "frayglass_wood_wood",
+  "key": {
+    "R": "beyond_ones_eyes:gilded_frayglass_willow_log"
+  },
+  "pattern": [
+    "RR",
+    "RR"
+  ],
+  "result": {
+    "id": "beyond_ones_eyes:gilded_frayglass_willow_wood"
+  }
+}
