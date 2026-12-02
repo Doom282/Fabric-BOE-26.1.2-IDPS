@@ -43,11 +43,18 @@ public class ModLootTableProvider extends FabricBlockLootSubProvider {
         dropSelf(ModBlocks.FRAYGLASS_WILLOW_SAPLING);
         dropSelf(ModBlocks.GILDED_FRAYGLASS_WILLOW_SAPLING);
         dropSelf(ModBlocks.ELSEWHERE_WOOD_SAPLING);
+        dropSelf(ModBlocks.FRAYGLASS_WILLOW_WOOD);
+        dropSelf(ModBlocks.FRAYGLASS_WILLOW_LOG);
+        dropSelf(ModBlocks.FRAYGLASS_WILLOW_WOOD_PLANKS);
+        dropSelf(ModBlocks.GILDED_FRAYGLASS_WILLOW_LOG);
+        dropSelf(ModBlocks.GILDED_FRAYGLASS_WILLOW_WOOD_PLANKS);
+        dropSelf(ModBlocks.GILDED_FRAYGLASS_WILLOW_WOOD);
 
         //dropSelf(ModBlocks.ELSEWHERE_BARRIER);
         //add(ModBlocks.ELSEWHERE_LEAVES, createManyOreDrops(ModBlocks.ELSEWHERE_LEAVES, ModBlocks.ELSEWHERE_WOOD_SAPLING.asItem(), 0, 1));
         //add(ModBlocks.LESOLITE_ORE, createOreDrop(ModBlocks.LESOLITE_ORE, ModItems.LESOLITE));
-        add(ModBlocks.ELSEWHERE_LEAVES,  createElsewhereLeavesDrops(ModBlocks.ELSEWHERE_LEAVES, ModBlocks.ELSEWHERE_WOOD_SAPLING, NORMAL_LEAVES_SAPLING_CHANCES));
+        add(ModBlocks.ELSEWHERE_LEAVES,  createElsewhereLeavesDrops(ModItems.LESOLITE, ModBlocks.ELSEWHERE_LEAVES, ModBlocks.ELSEWHERE_WOOD_SAPLING, NORMAL_LEAVES_SAPLING_CHANCES));
+        add(ModBlocks.FRAYGLASS_LEAVES,  createElsewhereLeavesDrops(Items.DIAMOND, ModBlocks.ELSEWHERE_LEAVES, ModBlocks.ELSEWHERE_WOOD_SAPLING, NORMAL_LEAVES_SAPLING_CHANCES));
         add(ModBlocks.LESOLITE_ORE, createManyOreDrops(ModBlocks.LESOLITE_ORE, ModItems.LESOLITE, 2, 3));
         add(ModBlocks.POTTED_ELSEWHERE_WOOD_SAPLING, block -> createPotFlowerItemTable(ModBlocks.ELSEWHERE_WOOD_SAPLING));
 
@@ -65,13 +72,13 @@ public class ModLootTableProvider extends FabricBlockLootSubProvider {
 
     }
 
-    public LootTable.Builder createElsewhereLeavesDrops(final Block original, final Block sapling, final float... saplingChances) {
+    public LootTable.Builder createElsewhereLeavesDrops(Item item, final Block original, final Block sapling, final float... saplingChances) {
         HolderLookup.RegistryLookup<Enchantment> enchantments = this.registries.lookupOrThrow(Registries.ENCHANTMENT);
-        return this.createWeirdLeavesDrops(original, sapling, saplingChances).withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F)).when(this.doesNotHaveShearsOrSilkTouch()).add(((LootPoolSingletonContainer.Builder)this.applyExplosionCondition(original, LootItem.lootTableItem(ModItems.LESOLITE))).when(BonusLevelTableCondition.bonusLevelFlatChance(enchantments.getOrThrow(Enchantments.FORTUNE), new float[]{0.005F, 0.0055555557F, 0.00625F, 0.008333334F, 0.025F}))));
+        return this.createWeirdLeavesDrops(item, original, sapling, saplingChances).withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F)).when(this.doesNotHaveShearsOrSilkTouch()).add(((LootPoolSingletonContainer.Builder)this.applyExplosionCondition(original, LootItem.lootTableItem(ModItems.LESOLITE))).when(BonusLevelTableCondition.bonusLevelFlatChance(enchantments.getOrThrow(Enchantments.FORTUNE), new float[]{0.005F, 0.0055555557F, 0.00625F, 0.008333334F, 0.025F}))));
     }
 
-    public LootTable.Builder createWeirdLeavesDrops(final Block original, final Block sapling, final float... saplingChances) {
+    public LootTable.Builder createWeirdLeavesDrops(Item item, final Block original, final Block sapling, final float... saplingChances) {
         HolderLookup.RegistryLookup<Enchantment> enchantments = this.registries.lookupOrThrow(Registries.ENCHANTMENT);
-        return this.createSilkTouchOrShearsDispatchTable(original, ((LootPoolSingletonContainer.Builder)this.applyExplosionCondition(original, LootItem.lootTableItem(sapling))).when(BonusLevelTableCondition.bonusLevelFlatChance(enchantments.getOrThrow(Enchantments.FORTUNE), saplingChances))).withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F)).when(this.doesNotHaveShearsOrSilkTouch()).add(((LootPoolSingletonContainer.Builder)this.applyExplosionDecay(original, LootItem.lootTableItem(ModItems.LESOLITE).apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 2.0F))))).when(BonusLevelTableCondition.bonusLevelFlatChance(enchantments.getOrThrow(Enchantments.FORTUNE), NORMAL_LEAVES_STICK_CHANCES))));
+        return this.createSilkTouchOrShearsDispatchTable(original, ((LootPoolSingletonContainer.Builder)this.applyExplosionCondition(original, LootItem.lootTableItem(sapling))).when(BonusLevelTableCondition.bonusLevelFlatChance(enchantments.getOrThrow(Enchantments.FORTUNE), saplingChances))).withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F)).when(this.doesNotHaveShearsOrSilkTouch()).add(((LootPoolSingletonContainer.Builder)this.applyExplosionDecay(original, LootItem.lootTableItem(item).apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 2.0F))))).when(BonusLevelTableCondition.bonusLevelFlatChance(enchantments.getOrThrow(Enchantments.FORTUNE), NORMAL_LEAVES_STICK_CHANCES))));
     }
 }

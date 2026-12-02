@@ -60,6 +60,22 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .group("barrier")
                         .save(output);
 
+                shaped(RecipeCategory.MISC, ModBlocks.FRAYGLASS_WILLOW_WOOD.asItem())
+                        .pattern("RR")
+                        .pattern("RR")
+                        .define('R', ModBlocks.FRAYGLASS_WILLOW_LOG)
+                        .unlockedBy(getHasName(ModBlocks.FRAYGLASS_WILLOW_LOG), has(ModBlocks.FRAYGLASS_WILLOW_LOG))
+                        .group("frayglass_wood_wood")
+                        .save(output);
+
+                shaped(RecipeCategory.MISC, ModBlocks.GILDED_FRAYGLASS_WILLOW_WOOD.asItem())
+                        .pattern("RR")
+                        .pattern("RR")
+                        .define('R', ModBlocks.GILDED_FRAYGLASS_WILLOW_LOG)
+                        .unlockedBy(getHasName(ModBlocks.FRAYGLASS_WILLOW_LOG), has(ModBlocks.FRAYGLASS_WILLOW_LOG))
+                        .group("frayglass_wood_wood")
+                        .save(output);
+
                 shapeless(RecipeCategory.BUILDING_BLOCKS, ModBlocks.GILDED_FRAYGLASS_WILLOW_WOOD_PLANKS, 3) // You can also specify an int to produce more than one
                         .requires(ModBlocks.GILDED_FRAYGLASS_WILLOW_WOOD) // You can also specify an int to require more than one, or a tag to accept multiple things
                         // Create an advancement that gives you the recipe
@@ -72,6 +88,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         // Create an advancement that gives you the recipe
                         .unlockedBy(getHasName(ModBlocks.GILDED_FRAYGLASS_WILLOW_LOG), has(ModBlocks.GILDED_FRAYGLASS_WILLOW_LOG))
                         .save(output);
+
 
                 shapeless(RecipeCategory.BUILDING_BLOCKS, ModBlocks.FRAYGLASS_WILLOW_WOOD_PLANKS, 3) // You can also specify an int to produce more than one
                         .requires(ModBlocks.FRAYGLASS_WILLOW_WOOD) // You can also specify an int to require more than one, or a tag to accept multiple things
