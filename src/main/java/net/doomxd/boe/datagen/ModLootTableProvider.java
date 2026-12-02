@@ -54,7 +54,7 @@ public class ModLootTableProvider extends FabricBlockLootSubProvider {
         //add(ModBlocks.ELSEWHERE_LEAVES, createManyOreDrops(ModBlocks.ELSEWHERE_LEAVES, ModBlocks.ELSEWHERE_WOOD_SAPLING.asItem(), 0, 1));
         //add(ModBlocks.LESOLITE_ORE, createOreDrop(ModBlocks.LESOLITE_ORE, ModItems.LESOLITE));
         add(ModBlocks.ELSEWHERE_LEAVES,  createElsewhereLeavesDrops(ModItems.LESOLITE, ModBlocks.ELSEWHERE_LEAVES, ModBlocks.ELSEWHERE_WOOD_SAPLING, NORMAL_LEAVES_SAPLING_CHANCES));
-        add(ModBlocks.FRAYGLASS_LEAVES,  createElsewhereLeavesDrops(Items.DIAMOND, ModBlocks.ELSEWHERE_LEAVES, ModBlocks.ELSEWHERE_WOOD_SAPLING, NORMAL_LEAVES_SAPLING_CHANCES));
+        add(ModBlocks.FRAYGLASS_LEAVES,  createElsewhereLeavesDrops(Items.DIAMOND, ModBlocks.FRAYGLASS_LEAVES, ModBlocks.FRAYGLASS_WILLOW_SAPLING, NORMAL_LEAVES_SAPLING_CHANCES));
         add(ModBlocks.LESOLITE_ORE, createManyOreDrops(ModBlocks.LESOLITE_ORE, ModItems.LESOLITE, 2, 3));
         add(ModBlocks.POTTED_ELSEWHERE_WOOD_SAPLING, block -> createPotFlowerItemTable(ModBlocks.ELSEWHERE_WOOD_SAPLING));
 
