@@ -36,7 +36,7 @@
                   ]
                 }
               ],
-              "name": "beyond_ones_eyes:elsewhere_leaves"
+              "name": "beyond_ones_eyes:frayglass_leaves"
             },
             {
               "type": "minecraft:item",
@@ -55,7 +55,7 @@
                   "enchantment": "minecraft:fortune"
                 }
               ],
-              "name": "beyond_ones_eyes:elsewhere_wood_sapling"
+              "name": "beyond_ones_eyes:frayglass_willow_sapling"
             }
           ]
         }

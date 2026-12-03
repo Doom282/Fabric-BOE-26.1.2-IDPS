@@ -16,8 +16,10 @@
   "block.beyond_ones_eyes.frayglass_willow_wood": "Frayglass Willow Wood",
   "block.beyond_ones_eyes.gilded_frayglass_willow_log": "Gilded Frayglass Willow Log",
   "block.beyond_ones_eyes.gilded_frayglass_willow_wood": "Gilded Frayglass Willow Wood",
+
   "block.beyond_ones_eyes.elsewhere_wood_sapling": "Elsewhere Wood Sapling",
   "block.beyond_ones_eyes.frayglass_willow_sapling": "Frayglass Willow Sapling",
+  "block.beyond_ones_eyes.gildedfrayglass_willow_sapling": "Gilded Frayglass Willow Sapling",
   "block.beyond_ones_eyes.potted_frayglass_willow_sapling": "Potted Frayglass Willow Sapling",
 
   "death.attack.fray": "%s was unwound",
