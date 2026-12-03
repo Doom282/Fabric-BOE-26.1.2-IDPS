@@ -1,7 +1,12 @@
 {
   "item.beyond_ones_eyes.lesolite": "Lesolite",
+
+  "item.beyond_ones_eyes.realmglass_shard": "Realmglass Shard",
+  "item.beyond_ones_eyes.realmglass": "Realmglass",
+  "item.beyond_ones_eyes.elsewhere_glass_shard": "Elsewhere Glass Shard",
   "item.beyond_ones_eyes.frayglass_shard": "Frayglass Shard",
   "item.beyond_ones_eyes.frayglass": "Frayglass",
+
   "item.beyond_ones_eyes.lesolite_poor_lens": "Poor Lesolite Lens",
 
   "block.beyond_ones_eyes.lesolite_ore": "Lesolite Ore",
@@ -19,7 +24,7 @@
 
   "block.beyond_ones_eyes.elsewhere_wood_sapling": "Elsewhere Wood Sapling",
   "block.beyond_ones_eyes.frayglass_willow_sapling": "Frayglass Willow Sapling",
-  "block.beyond_ones_eyes.gildedfrayglass_willow_sapling": "Gilded Frayglass Willow Sapling",
+  "block.beyond_ones_eyes.gilded_frayglass_willow_sapling": "Gilded Frayglass Willow Sapling",
   "block.beyond_ones_eyes.potted_frayglass_willow_sapling": "Potted Frayglass Willow Sapling",
 
   "death.attack.fray": "%s was unwound",

@@ -17,6 +17,9 @@ public class ModItems {
     public static final Item LESOLITE = registerItem("lesolite", Item::new);
     public static final Item FRAYGLASS_SHARD = registerItem("frayglass_shard", Item::new);
     public static final Item FRAYGLASS= registerItem("frayglass", Item::new);
+    public static final Item ELSEWHERE_GLASS_SHARD = registerItem("elsewhere_glass_shard", Item::new);
+    public static final Item REALMGLASS_SHARD = registerItem("realmglass_shard", Item::new);
+    public static final Item REALMGLASS= registerItem("realmglass", Item::new);
 
 
     public static final Item LESOLITE_POOR_LENS = registerItem("lesolite_poor_lens", properties -> new LenseItem(properties.durability(32), 1));

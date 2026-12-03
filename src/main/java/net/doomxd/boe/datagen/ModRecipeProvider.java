@@ -33,6 +33,10 @@ public class ModRecipeProvider extends FabricRecipeProvider {
             {
                 List<ItemLike> BOE_LESOLITE_ITEMS = List.of(ModItems.LESOLITE_POOR_LENS, ModItems.LESOLITE, ModBlocks.LESOLITE_ORE);
                 List<ItemLike> BOE_FRAYGLASS_ITEMS = List.of(ModItems.FRAYGLASS, ModItems.FRAYGLASS_SHARD,  ModBlocks.FRAYGLASS_LEAVES,ModBlocks.FRAYGLASS_WILLOW_LOG, ModBlocks.FRAYGLASS_LEAVES, ModBlocks.FRAYGLASS_WILLOW_WOOD_PLANKS );
+                List<ItemLike> BOE_REALMGLASS_ITEMS = List.of(ModItems.REALMGLASS, ModItems.REALMGLASS_SHARD);
+
+
+
                 List<ItemLike> BOE_ELSEWHERE_WOOD_BLOCKS = List.of(ModBlocks.ELSEWHERE_LEAVES, ModBlocks.ELSEWHERE_WOOD, ModBlocks.ELSEWHERE_WOOD_PLANKS);
 
                 oreSmelting(BOE_LESOLITE_ITEMS, RecipeCategory.MISC, CookingBookCategory.BLOCKS,

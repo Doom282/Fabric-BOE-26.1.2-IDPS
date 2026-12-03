@@ -32,6 +32,9 @@ public class ModCreativeModeTabs {
                 output.accept(ModBlocks.GILDED_FRAYGLASS_WILLOW_WOOD_PLANKS);
                 output.accept(ModItems.FRAYGLASS_SHARD);
                 output.accept(ModItems.FRAYGLASS);
+                output.accept(ModItems.REALMGLASS);
+                output.accept(ModItems.REALMGLASS_SHARD);
+                output.accept(ModItems.ELSEWHERE_GLASS_SHARD);
                 output.accept(ModBlocks.FRAYGLASS_WILLOW_WOOD_PLANKS);
                 output.accept(ModBlocks.FRAYGLASS_WILLOW_LOG);
                 output.accept(ModBlocks.GILDED_FRAYGLASS_WILLOW_WOOD);
