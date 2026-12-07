@@ -3,6 +3,7 @@ package net.doomxd.boe.block;
 import net.doomxd.boe.BeyondOnesEyes;
 import net.doomxd.boe.block.custom.ElsewhereBlock;
 import net.doomxd.boe.block.custom.ElsewhereRotatedPillarBlock;
+import net.doomxd.boe.block.custom.FrayglassLeavesBlock;
 import net.doomxd.boe.block.custom.InverseElsewhereBlock;
 import net.doomxd.boe.worldgen.tree.ModTreeGrowers;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
@@ -56,11 +57,11 @@ public class ModBlocks {
                     .isSuffocating(Blocks::never).isViewBlocking(Blocks::never), true));
 
     public static final Block FRAYGLASS_LEAVES = registerBlock("frayglass_leaves",
-            properties -> new ElsewhereBlock(properties.strength(0.1f)
+            properties -> new FrayglassLeavesBlock(properties.strength(0.1f)
                     .sound(SoundType.GLASS).noOcclusion().ignitedByLava().noOcclusion()
                     .pushReaction(PushReaction.DESTROY).isRedstoneConductor(Blocks::never)
                     .mapColor(MapColor.PLANT).isValidSpawn(Blocks::never)
-                    .isSuffocating(Blocks::never).isViewBlocking(Blocks::never), true));
+                    .isSuffocating(Blocks::never).isViewBlocking(Blocks::never).requiresCorrectToolForDrops(), true));
 
     public static final Block FRAYGLASS_WILLOW_WOOD = registerBlock("frayglass_willow_wood",
             properties -> new ElsewhereRotatedPillarBlock(properties.strength(1f)
