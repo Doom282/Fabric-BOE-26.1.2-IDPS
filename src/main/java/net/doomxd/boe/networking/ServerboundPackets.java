@@ -35,7 +35,6 @@ public class ServerboundPackets {
             {
                 context.player().getMainHandItem().setCount(context.player().getMainHandItem().count()-1);
                 context.player().level().playSound(null, context.player().getX(), context.player().getY(), context.player().getZ(), SoundEvents.GLASS_BREAK, SoundSource.PLAYERS);
-
                 ModUtilityMethods.fade(context.player());
             }
             else if(context.player().experienceLevel>=1)

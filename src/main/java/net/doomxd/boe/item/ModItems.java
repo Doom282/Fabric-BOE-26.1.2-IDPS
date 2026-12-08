@@ -1,6 +1,7 @@
 package net.doomxd.boe.item;
 
 import net.doomxd.boe.BeyondOnesEyes;
+import net.doomxd.boe.item.custom.ElsewhereShardItem;
 import net.doomxd.boe.item.custom.LenseItem;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.minecraft.core.Registry;
@@ -10,6 +11,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.NameTagItem;
 
 import java.util.function.Function;
 
@@ -17,13 +19,12 @@ public class ModItems {
     public static final Item LESOLITE = registerItem("lesolite", Item::new);
     public static final Item FRAYGLASS_SHARD = registerItem("frayglass_shard", Item::new);
     public static final Item FRAYGLASS= registerItem("frayglass", Item::new);
-    public static final Item ELSEWHERE_GLASS_SHARD = registerItem("elsewhere_glass_shard", Item::new);
+    public static final Item ELSEWHERE_GLASS_SHARD = registerItem("elsewhere_glass_shard", ElsewhereShardItem::new);
     public static final Item REALMGLASS_SHARD = registerItem("realmglass_shard", Item::new);
     public static final Item REALMGLASS= registerItem("realmglass", Item::new);
 
 
     public static final Item LESOLITE_POOR_LENS = registerItem("lesolite_poor_lens", properties -> new LenseItem(properties.durability(32), 1));
-
     public static ResourceKey<Item> getRK(Item item)
     {
         return BuiltInRegistries.ITEM.getResourceKey(item).get();
@@ -38,7 +39,6 @@ public class ModItems {
     public static void registerModItems()
     {
         BeyondOnesEyes.LOGGER.info("Registering mod items for " + BeyondOnesEyes.MOD_ID);
-
         //use output.accept(ITEM_NAME) to add items
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register(output -> {
             output.accept(LESOLITE);
