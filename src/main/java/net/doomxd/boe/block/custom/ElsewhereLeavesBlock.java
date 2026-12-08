@@ -39,7 +39,7 @@ public class ElsewhereLeavesBlock extends ElsewhereBlock{
             if(level.getRandom().nextInt(0,7) >=6)
             {
                 dropResources(state, level, pos);
-                player.level().playSound(null, pos.getX(), pos.getY(), pos.getZ(), SoundEvents.AZALEA_LEAVES_BREAK, SoundSource.PLAYERS, 1f, -100f);
+                player.level().playSound(null, pos.getX(), pos.getY(), pos.getZ(), SoundEvents.AZALEA_LEAVES_BREAK, SoundSource.PLAYERS, 1f, 1);
 
             }
             level.setBlockAndUpdate(pos, state.setValue(drop, false));

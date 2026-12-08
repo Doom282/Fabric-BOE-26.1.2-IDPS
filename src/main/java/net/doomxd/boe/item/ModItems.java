@@ -1,8 +1,10 @@
 package net.doomxd.boe.item;
 
 import net.doomxd.boe.BeyondOnesEyes;
-import net.doomxd.boe.item.custom.ElsewhereShardItem;
+import net.doomxd.boe.item.custom.ElsewhereglassItem;
+import net.doomxd.boe.item.custom.FrayglassItem;
 import net.doomxd.boe.item.custom.LenseItem;
+import net.doomxd.boe.item.custom.RealmglassItem;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -11,17 +13,16 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.NameTagItem;
 
 import java.util.function.Function;
 
 public class ModItems {
     public static final Item LESOLITE = registerItem("lesolite", Item::new);
-    public static final Item FRAYGLASS_SHARD = registerItem("frayglass_shard", Item::new);
-    public static final Item FRAYGLASS= registerItem("frayglass", Item::new);
-    public static final Item ELSEWHERE_GLASS_SHARD = registerItem("elsewhere_glass_shard", ElsewhereShardItem::new);
-    public static final Item REALMGLASS_SHARD = registerItem("realmglass_shard", Item::new);
-    public static final Item REALMGLASS= registerItem("realmglass", Item::new);
+    public static final Item FRAYGLASS_SHARD = registerItem("frayglass_shard", FrayglassItem::new);
+    public static final Item FRAYGLASS= registerItem("frayglass", FrayglassItem::new);
+    public static final Item ELSEWHERE_GLASS_SHARD = registerItem("elsewhere_glass_shard", ElsewhereglassItem::new);
+    public static final Item REALMGLASS_SHARD = registerItem("realmglass_shard", RealmglassItem::new);
+    public static final Item REALMGLASS= registerItem("realmglass", RealmglassItem::new);
 
 
     public static final Item LESOLITE_POOR_LENS = registerItem("lesolite_poor_lens", properties -> new LenseItem(properties.durability(32), 1));
