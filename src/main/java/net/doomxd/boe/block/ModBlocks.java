@@ -1,12 +1,8 @@
 package net.doomxd.boe.block;
 
 import net.doomxd.boe.BeyondOnesEyes;
-import net.doomxd.boe.block.custom.ElsewhereBlock;
-import net.doomxd.boe.block.custom.ElsewhereRotatedPillarBlock;
-import net.doomxd.boe.block.custom.FrayglassLeavesBlock;
-import net.doomxd.boe.block.custom.InverseElsewhereBlock;
+import net.doomxd.boe.block.custom.*;
 import net.doomxd.boe.worldgen.tree.ModTreeGrowers;
-import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -14,7 +10,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -50,14 +45,14 @@ public class ModBlocks {
                     .isValidSpawn(Blocks::never).isSuffocating(Blocks::never).isViewBlocking(Blocks::never)));
 
     public static final Block ELSEWHERE_LEAVES = registerBlock("elsewhere_leaves",
-            properties -> new ElsewhereBlock(properties.strength(0.1f)
+            properties -> new ElsewhereLeavesBlock(properties.strength(0.1f)
                     .sound(SoundType.AMETHYST).noOcclusion().ignitedByLava().noOcclusion()
                     .pushReaction(PushReaction.DESTROY).isRedstoneConductor(Blocks::never)
                     .mapColor(MapColor.PLANT).isValidSpawn(Blocks::never)
                     .isSuffocating(Blocks::never).isViewBlocking(Blocks::never), true));
 
     public static final Block FRAYGLASS_LEAVES = registerBlock("frayglass_leaves",
-            properties -> new FrayglassLeavesBlock(properties.strength(0.1f)
+            properties -> new ElsewhereLeavesBlock(properties.strength(0.1f)
                     .sound(SoundType.GLASS).noOcclusion().ignitedByLava().noOcclusion()
                     .pushReaction(PushReaction.DESTROY).isRedstoneConductor(Blocks::never)
                     .mapColor(MapColor.PLANT).isValidSpawn(Blocks::never)

@@ -1,23 +1,18 @@
 package net.doomxd.boe.block.custom;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
-import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.BlockHitResult;
-import org.jspecify.annotations.Nullable;
 
-public class FrayglassLeavesBlock extends ElsewhereBlock{
+public class ElsewhereLeavesBlock extends ElsewhereBlock{
     public static final BooleanProperty drop = BooleanProperty.create("drop");
     //THESE HAVE TO BE STATIC NUMB NUTS
 
@@ -28,7 +23,7 @@ public class FrayglassLeavesBlock extends ElsewhereBlock{
 
 
 
-    public FrayglassLeavesBlock(Properties properties, boolean dontdofalldmg) {
+    public ElsewhereLeavesBlock(Properties properties, boolean dontdofalldmg) {
         super(properties, dontdofalldmg);
         registerDefaultState(defaultBlockState().setValue(drop, true));
     }
@@ -44,7 +39,7 @@ public class FrayglassLeavesBlock extends ElsewhereBlock{
             if(level.getRandom().nextInt(0,7) >=6)
             {
                 dropResources(state, level, pos);
-                player.level().playSound(null, pos.getX(), pos.getY(), pos.getZ(), SoundEvents.SWEET_BERRY_BUSH_PICK_BERRIES, SoundSource.PLAYERS, 1f, -100f);
+                player.level().playSound(null, pos.getX(), pos.getY(), pos.getZ(), SoundEvents.AZALEA_LEAVES_BREAK, SoundSource.PLAYERS, 1f, -100f);
 
             }
             level.setBlockAndUpdate(pos, state.setValue(drop, false));
