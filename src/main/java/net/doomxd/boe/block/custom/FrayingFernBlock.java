@@ -8,9 +8,15 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.attribute.EnvironmentAttributes;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.EntityCollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class FrayingFernBlock extends ElsewhereBlock{
     public FrayingFernBlock(Properties properties) {
@@ -37,5 +43,10 @@ public class FrayingFernBlock extends ElsewhereBlock{
                 level.addParticle(ParticleTypes.FIREFLY, fireflyX, fireflyY, fireflyZ, (double) 0.0F, (double) 0.0F, (double) 0.0F);
             }
         }
+    }
+
+    @Override
+    protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+            return Shapes.empty();
     }
     }

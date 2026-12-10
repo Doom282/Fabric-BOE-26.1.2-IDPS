@@ -20,13 +20,17 @@ public class ModWorldGeneration {
                 GenerationStep.Decoration.VEGETAL_DECORATION, ModPlacedFeatures.FRAYGLASS_PLACED_KEY);
 
         BiomeModifications.addFeature(
-                BiomeSelectors.includeByKey(Biomes.SNOWY_BEACH, Biomes.SNOWY_PLAINS, Biomes.ICE_SPIKES, Biomes.STONY_PEAKS, Biomes.STONY_SHORE, Biomes.SNOWY_SLOPES, Biomes.PLAINS),
+                BiomeSelectors.includeByKey(Biomes.SNOWY_BEACH, Biomes.SNOWY_PLAINS, Biomes.ICE_SPIKES, Biomes.STONY_PEAKS, Biomes.STONY_SHORE, Biomes.SNOWY_SLOPES, Biomes.TAIGA, Biomes.SNOWY_TAIGA, Biomes.PLAINS, Biomes.SNOWY_TAIGA, Biomes.MEADOW),
+                GenerationStep.Decoration.VEGETAL_DECORATION, ModPlacedFeatures.FRAYING_FERN_PLACED_KEY);
+
+
+        BiomeModifications.addFeature(
+                BiomeSelectors.includeByKey(Biomes.SNOWY_BEACH, Biomes.SNOWY_PLAINS, Biomes.ICE_SPIKES, Biomes.STONY_PEAKS, Biomes.STONY_SHORE, Biomes.SNOWY_SLOPES, Biomes.PLAINS, Biomes.MEADOW, Biomes.TAIGA, Biomes.SNOWY_TAIGA),
                 GenerationStep.Decoration.VEGETAL_DECORATION, ModPlacedFeatures.GILDED_FRAYGLASS_PLACED_KEY);
 
 
         BiomeModifications.addFeature(BiomeSelectors.includeByKey(Biomes.PLAINS, Biomes.MEADOW, Biomes.STONY_PEAKS, Biomes.STONY_SHORE),
                 GenerationStep.Decoration.VEGETAL_DECORATION, ModPlacedFeatures.ELSEWOOD_PLACED_KEY);
-
 
 
         BiomeModifications.addFeature(BiomeSelectors.excludeByKey(Biomes.DEEP_DARK), GenerationStep.Decoration.UNDERGROUND_ORES,
