@@ -30,6 +30,18 @@ public class ModBlocks {
                     .requiresCorrectToolForDrops().sound(SoundType.STONE)));
 
 
+    //PLANTLIKES
+    public static final Block FRAYING_FERN_BLOCK = registerBlock("fraying_fern_block",
+            properties -> new FrayingFernBlock(properties.strength(0.1f)
+                    .sound(SoundType.AMETHYST).noOcclusion().ignitedByLava().noOcclusion().instabreak()
+                    .pushReaction(PushReaction.DESTROY).isRedstoneConductor(Blocks::never)
+                    .mapColor(MapColor.PLANT).isValidSpawn(Blocks::never).instabreak()
+                    .isSuffocating(Blocks::never).isViewBlocking(Blocks::never)));
+
+
+    public static final Block POTTED_FRAYING_FERN_BLOCK = registerBlockWithoutBlockItem("potted_fraying_fern_block",
+            properties -> new SaplingBlock(ModTreeGrowers.ELSEWHERE_WOOD, properties.mapColor(MapColor.PLANT)
+                    .noOcclusion().randomTicks().instabreak().sound(SoundType.GRASS).pushReaction(PushReaction.DESTROY)));
 
 //INVERSE ELSEWHWERE BLOCKS
     public static final Block ELSEWHERE_BARRIER = registerBlock("elsewhere_barrier",

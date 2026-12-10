@@ -23,7 +23,8 @@ public class ModBlockEntities {
                                      ModBlocks.ELSEWHERE_LEAVES,
                                      ModBlocks.FRAYGLASS_LEAVES,
                                      ModBlocks.FRAYGLASS_WILLOW_WOOD_PLANKS,
-                                     ModBlocks.GILDED_FRAYGLASS_WILLOW_WOOD_PLANKS
+                                     ModBlocks.GILDED_FRAYGLASS_WILLOW_WOOD_PLANKS,
+                                     ModBlocks.FRAYING_FERN_BLOCK
 
                              //list all blocks for elsewhere blocks here
 

@@ -35,6 +35,8 @@ public class ModModelProvider extends FabricModelProvider {
         blockModelGenerators.createPlantWithDefaultItem(ModBlocks.ELSEWHERE_WOOD_SAPLING,
                 ModBlocks.POTTED_ELSEWHERE_WOOD_SAPLING, BlockModelGenerators.PlantType.NOT_TINTED);
 
+        blockModelGenerators.createPlantWithDefaultItem(ModBlocks.FRAYING_FERN_BLOCK, ModBlocks.POTTED_FRAYING_FERN_BLOCK, BlockModelGenerators.PlantType.NOT_TINTED);
+
     }
 
     @Override
