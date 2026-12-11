@@ -10,6 +10,8 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.valueproviders.ConstantInt;
+import net.minecraft.util.valueproviders.IntProvider;
+import net.minecraft.util.valueproviders.IntProviders;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
@@ -87,7 +89,7 @@ public class ModConfiguredFeatures {
                                 new SimpleBlockConfiguration(BlockStateProvider.simple(ModBlocks.FRAYING_FERN_BLOCK
                                         .defaultBlockState())),
                                 CountPlacement.of(32),
-                                RandomOffsetPlacement.ofTriangle(6, 3),
+                                RandomOffsetPlacement.of(ConstantInt.of(3), ConstantInt.of(0)),
                                 BlockPredicateFilter.forPredicate(BlockPredicate.ONLY_IN_AIR_PREDICATE)))));
 
 
