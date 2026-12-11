@@ -1,10 +1,7 @@
 package net.doomxd.boe.item;
 
 import net.doomxd.boe.BeyondOnesEyes;
-import net.doomxd.boe.item.custom.ElsewhereglassItem;
-import net.doomxd.boe.item.custom.FrayglassItem;
-import net.doomxd.boe.item.custom.LenseItem;
-import net.doomxd.boe.item.custom.RealmglassItem;
+import net.doomxd.boe.item.custom.*;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -23,6 +20,7 @@ public class ModItems {
     public static final Item ELSEWHERE_GLASS_SHARD = registerItem("elsewhere_glass_shard", ElsewhereglassItem::new);
     public static final Item REALMGLASS_SHARD = registerItem("realmglass_shard", RealmglassItem::new);
     public static final Item REALMGLASS= registerItem("realmglass", RealmglassItem::new);
+    public static final Item REALMGLASS_STOPWATCH= registerItem("realmglass_stopwatch", StopwatchItem::new);
 
 
     public static final Item LESOLITE_POOR_LENS = registerItem("lesolite_poor_lens", properties -> new LenseItem(properties.durability(32), 1));

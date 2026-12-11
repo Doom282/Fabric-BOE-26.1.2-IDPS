@@ -40,6 +40,7 @@ public class ModCreativeModeTabs {
                 output.accept(ModBlocks.GILDED_FRAYGLASS_WILLOW_WOOD);
                 output.accept(ModBlocks.GILDED_FRAYGLASS_WILLOW_LOG);
                 output.accept(ModBlocks.FRAYING_FERN_BLOCK);
+                output.accept(ModItems.REALMGLASS_STOPWATCH);
             }).build());
 
     public static void registerModCreativeModeTabs()
