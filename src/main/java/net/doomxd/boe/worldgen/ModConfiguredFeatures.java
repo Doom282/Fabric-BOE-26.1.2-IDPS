@@ -88,7 +88,7 @@ public class ModConfiguredFeatures {
                                 Feature.SIMPLE_BLOCK,
                                 new SimpleBlockConfiguration(BlockStateProvider.simple(ModBlocks.FRAYING_FERN_BLOCK
                                         .defaultBlockState())),
-                                CountPlacement.of(32),
+                                CountPlacement.of(4096),
                                 RandomOffsetPlacement.of(ConstantInt.of(3), ConstantInt.of(0)),
                                 BlockPredicateFilter.forPredicate(BlockPredicate.ONLY_IN_AIR_PREDICATE)))));
 
