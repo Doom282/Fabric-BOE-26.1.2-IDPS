@@ -79,7 +79,7 @@ public class ShiftedEffect extends MobEffect {
 
     @Override
     public void onEffectRemoved(MobEffectInstance effectInstance, LivingEntity entity) {
-        if(!entity.hasEffect(MobEffects.DARKNESS))
+        if(!entity.hasEffect(MobEffects.DARKNESS) && !(entity.getEffect(ModEffects.SHIFTED).getDuration() <=0))
         {
             if(entity instanceof ServerPlayer player)
             {
