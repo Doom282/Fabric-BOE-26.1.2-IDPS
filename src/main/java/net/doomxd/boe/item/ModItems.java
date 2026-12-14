@@ -18,6 +18,7 @@ public class ModItems {
     public static final Item FRAYGLASS_SHARD = registerItem("frayglass_shard", FrayglassItem::new);
     public static final Item FRAYGLASS= registerItem("frayglass", FrayglassItem::new);
     public static final Item ELSEWHERE_GLASS_SHARD = registerItem("elsewhere_glass_shard", ElsewhereglassItem::new);
+    public static final Item ELSEWHERE_GLASS = registerItem("elsewhere_glass", ElsewhereglassItem::new);
     public static final Item REALMGLASS_SHARD = registerItem("realmglass_shard", RealmglassItem::new);
     public static final Item REALMGLASS= registerItem("realmglass", RealmglassItem::new);
     public static final Item REALMGLASS_STOPWATCH= registerItem("realmglass_stopwatch", StopwatchItem::new);
