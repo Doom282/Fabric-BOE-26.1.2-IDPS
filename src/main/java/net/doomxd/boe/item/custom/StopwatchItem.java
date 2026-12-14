@@ -1,32 +1,95 @@
 package net.doomxd.boe.item.custom;
 
+import net.doomxd.boe.componet.ModComponents;
+import net.doomxd.boe.datagen.ModDamageTypes;
+import net.doomxd.boe.effect.ModEffects;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.data.worldgen.DimensionTypes;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.dimension.BuiltinDimensionTypes;
 import net.minecraft.world.level.dimension.DimensionType;
 import net.minecraft.world.level.portal.TeleportTransition;
 
 public class StopwatchItem extends Item {
-    BlockPos pos;
-    DimensionType  dimensionType;
-    boolean started=false;
     public StopwatchItem(Properties properties) {
         super(properties);
     }
 
     @Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
+        DimensionType dimensionType;
         if(player.isShiftKeyDown()) {
-            pos = player.blockPosition();
-            dimensionType = level.dimensionType();
-            started=true;
+            player.getItemInHand(hand).set(ModComponents.STOPWATCH_POS_X_COMPONENT, (int) player.getX());
+            player.getItemInHand(hand).set(ModComponents.STOPWATCH_POS_Y_COMPONENT, (int) player.getY());
+            player.getItemInHand(hand).set(ModComponents.STOPWATCH_POS_Z_COMPONENT, (int) player.getZ());
+            if(level.dimension() == Level.OVERWORLD) {
+                player.getItemInHand(hand).set(ModComponents.STOPWATCH_POS_DIM_COMPONENT, 1);
+            }
+            else if (level.dimension()==Level.NETHER) {
+                player.getItemInHand(hand).set(ModComponents.STOPWATCH_POS_DIM_COMPONENT, 2);
+            }
+            else if (level.dimension()==Level.END) {
+                player.getItemInHand(hand).set(ModComponents.STOPWATCH_POS_DIM_COMPONENT, 3);
+            }
             return InteractionResult.SUCCESS;
         }
-        if(started && dimensionType == level.dimensionType()) {
-            player.teleportTo(pos.getX(), pos.getY(), pos.getZ());
+        //dimensionType == level.dimensionType()
+        if(player.getItemInHand(hand).get(ModComponents.STOPWATCH_POS_X_COMPONENT) != null &&
+                (
+                        (level.dimension() == Level.END && player.getItemInHand(hand).get(ModComponents.STOPWATCH_POS_DIM_COMPONENT) == 3)||
+                                (level.dimension() == Level.NETHER && player.getItemInHand(hand).get(ModComponents.STOPWATCH_POS_DIM_COMPONENT) == 2)||
+                                (level.dimension() == Level.OVERWORLD && player.getItemInHand(hand).get(ModComponents.STOPWATCH_POS_DIM_COMPONENT) == 1)
+                        )) {
+            int x;
+            int y;
+            int z;
+            x = player.getItemInHand(hand).get(ModComponents.STOPWATCH_POS_X_COMPONENT);
+            y = player.getItemInHand(hand).get(ModComponents.STOPWATCH_POS_Y_COMPONENT);
+            z = player.getItemInHand(hand).get(ModComponents.STOPWATCH_POS_Z_COMPONENT);
+            level.playSound(player, player.getX(), player.getY(), player.getZ(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 1.0F, 1.0F);
+            for (int i = 0; i < 18; i++) {
+                level.addParticle(ParticleTypes.PORTAL,
+                        player.getX()+Math.random(),
+                        player.getY()+Math.random(),
+                        player.getZ()+Math.random(),
+
+                        Math.random() - 0.5,
+                        Math.random() - 0.5,
+                        Math.random() - 0.5);
+
+                level.addParticle(ParticleTypes.PORTAL,
+                        x+Math.random(),
+                        y+Math.random(),
+                        z+Math.random(),
+
+                        Math.random() - 0.5,
+                        Math.random() - 0.5,
+                        Math.random() - 0.5);
+            }
+            level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 1.0F, 1.0F);
+            player.resetFallDistance();
+            player.teleportTo(x, y, z);
+            player.addEffect(new MobEffectInstance(ModEffects.SHIFTED, 30,0));
+            if(level instanceof ServerLevel serverLevel) {
+                int cos = Math.abs(Math.abs(player.getItemInHand(hand).get(ModComponents.STOPWATCH_POS_X_COMPONENT)) - (int)Math.abs(player.getX()));
+                int sin = Math.abs(Math.abs(player.getItemInHand(hand).get(ModComponents.STOPWATCH_POS_Z_COMPONENT)) - (int)Math.abs(player.getZ()));
+
+
+                int amt = (int)(Math.sqrt(cos^2 + sin^2));
+                int dmg = 19;
+
+                player.hurtServer(serverLevel, ModDamageTypes.create(level, ModDamageTypes.FRAY), dmg);
+            }
             return InteractionResult.SUCCESS;
         }
         return InteractionResult.FAIL;
