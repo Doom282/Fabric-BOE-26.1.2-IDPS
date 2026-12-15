@@ -31,11 +31,11 @@ public class FrayingFernBlock extends ElsewhereBlock{
             }
 
             if (random.nextDouble() <= 0.7) {
-                for(int loops = 5; loops>0; loops--)
+                for(int loops = 12; loops>0; loops--)
                 {
-                    double fireflyX = (double) pos.getX() + random.nextDouble() * (double) 10.0F - (double) 5.0F;
+                    double fireflyX = (double) pos.getX() + random.nextDouble() * (double) 25.0F - (double) 5.0F;
                     double fireflyY = (double) pos.getY() + random.nextDouble() * (double) 5.0F;
-                    double fireflyZ = (double) pos.getZ() + random.nextDouble() * (double) 10.0F - (double) 5.0F;
+                    double fireflyZ = (double) pos.getZ() + random.nextDouble() * (double) 25.0F - (double) 5.0F;
                     level.addParticle(ParticleTypes.FIREFLY, fireflyX, fireflyY, fireflyZ, (double) 0.0F, (double) 0.0F, (double) 0.0F);
                 }
             }

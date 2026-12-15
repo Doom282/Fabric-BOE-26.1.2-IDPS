@@ -44,7 +44,7 @@ public class StopwatchItem extends Item {
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
         DimensionType dimensionType;
         if(!player.isShiftKeyDown()) {
-            level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.RESPAWN_ANCHOR_CHARGE, SoundSource.PLAYERS, 1.0F, 1.0F);
+            level.playSound(player, player.getX(), player.getY(), player.getZ(), SoundEvents.RESPAWN_ANCHOR_CHARGE, SoundSource.PLAYERS, 1.0F, 1.0F);
             for (int i = 0; i < 18; i++) {
                 level.addParticle(ParticleTypes.END_ROD,
                         player.getX()+Math.random(),
@@ -82,7 +82,8 @@ public class StopwatchItem extends Item {
             x = player.getItemInHand(hand).get(ModComponents.STOPWATCH_POS_X_COMPONENT);
             y = player.getItemInHand(hand).get(ModComponents.STOPWATCH_POS_Y_COMPONENT);
             z = player.getItemInHand(hand).get(ModComponents.STOPWATCH_POS_Z_COMPONENT);
-            level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 1.0F, 1.0F);
+            player.playSound(SoundEvents.ENDERMAN_TELEPORT, 1.0F, 1.0F);
+            level.playSound(player, player.getX(), player.getY(), player.getZ(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 1.0F, 1.0F);
             for (int i = 0; i < 18; i++) {
                 level.addParticle(ParticleTypes.PORTAL,
                         player.getX()+Math.random(),
