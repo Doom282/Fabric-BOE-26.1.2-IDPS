@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "beyond_ones_eyes:lesolite",
+    "beyond_ones_eyes:lesolite",
+    "beyond_ones_eyes:lesolite",
+    "beyond_ones_eyes:lesolite",
+    "beyond_ones_eyes:lesolite",
+    "beyond_ones_eyes:lesolite",
+    "beyond_ones_eyes:lesolite",
+    "beyond_ones_eyes:lesolite",
+    "beyond_ones_eyes:lesolite"
+  ],
+  "result": {
+    "id": "minecraft:diamond"
+  }
+}

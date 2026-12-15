@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "realmglass_stopwatch",
+  "key": {
+    "L": "beyond_ones_eyes:elsewhere_glass",
+    "R": "beyond_ones_eyes:elsewhere_glass_shard",
+    "T": "beyond_ones_eyes:realmglass"
+  },
+  "pattern": [
+    "RLR",
+    "LTL",
+    "RLR"
+  ],
+  "result": {
+    "id": "beyond_ones_eyes:realmglass_stopwatch"
+  }
+}

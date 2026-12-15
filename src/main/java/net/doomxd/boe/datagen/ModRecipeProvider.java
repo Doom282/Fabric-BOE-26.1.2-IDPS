@@ -54,6 +54,17 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .group("lesolite")
                         .save(output);
 
+                shaped(RecipeCategory.MISC, ModItems.REALMGLASS_STOPWATCH)
+                        .pattern("RLR")
+                        .pattern("LTL")
+                        .pattern("RLR")
+                        .define('R', ModItems.ELSEWHERE_GLASS_SHARD )
+                        .define('L', ModItems.ELSEWHERE_GLASS)
+                        .define('T', ModItems.REALMGLASS)
+                        .unlockedBy(getHasName(ModItems.REALMGLASS), has(ModItems.REALMGLASS))
+                        .group("realmglass_stopwatch")
+                        .save(output);
+
 
                 shaped(RecipeCategory.MISC, ModBlocks.ELSEWHERE_BARRIER.asItem())
                         .pattern("RL")
@@ -79,6 +90,35 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .unlockedBy(getHasName(ModBlocks.FRAYGLASS_WILLOW_LOG), has(ModBlocks.FRAYGLASS_WILLOW_LOG))
                         .group("frayglass_wood_wood")
                         .save(output);
+
+
+                shapeless(RecipeCategory.MISC, Items.DIAMOND, 1) // You can also specify an int to produce more than one
+                        .requires(ModItems.LESOLITE,9) // You can also specify an int to require more than one, or a tag to accept multiple things
+                        // Create an advancement that gives you the recipe
+                        .unlockedBy(getHasName(ModItems.LESOLITE), has(ModItems.LESOLITE))
+                        .save(output, "lesolite_to_diamond");
+
+
+                shapeless(RecipeCategory.MISC, ModItems.REALMGLASS, 1) // You can also specify an int to produce more than one
+                        .requires(ModItems.REALMGLASS_SHARD,9) // You can also specify an int to require more than one, or a tag to accept multiple things
+                        // Create an advancement that gives you the recipe
+                        .unlockedBy(getHasName(ModItems.REALMGLASS_SHARD), has(ModItems.REALMGLASS_SHARD))
+                        .save(output, "realmglass");
+
+
+                shapeless(RecipeCategory.MISC, ModItems.FRAYGLASS, 1) // You can also specify an int to produce more than one
+                        .requires(ModItems.FRAYGLASS_SHARD,9) // You can also specify an int to require more than one, or a tag to accept multiple things
+                        // Create an advancement that gives you the recipe
+                        .unlockedBy(getHasName(ModItems.FRAYGLASS_SHARD), has(ModItems.FRAYGLASS_SHARD))
+                        .save(output, "frayglass");
+
+
+                shapeless(RecipeCategory.MISC, ModItems.ELSEWHERE_GLASS, 1) // You can also specify an int to produce more than one
+                        .requires(ModItems.ELSEWHERE_GLASS_SHARD,9) // You can also specify an int to require more than one, or a tag to accept multiple things
+                        // Create an advancement that gives you the recipe
+                        .unlockedBy(getHasName(ModItems.ELSEWHERE_GLASS_SHARD), has(ModItems.ELSEWHERE_GLASS_SHARD))
+                        .save(output, "elsewhere_glass");
+
 
                 shapeless(RecipeCategory.BUILDING_BLOCKS, ModBlocks.GILDED_FRAYGLASS_WILLOW_WOOD_PLANKS, 3) // You can also specify an int to produce more than one
                         .requires(ModBlocks.GILDED_FRAYGLASS_WILLOW_WOOD) // You can also specify an int to require more than one, or a tag to accept multiple things

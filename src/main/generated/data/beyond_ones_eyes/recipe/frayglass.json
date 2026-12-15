@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "beyond_ones_eyes:frayglass_shard",
+    "beyond_ones_eyes:frayglass_shard",
+    "beyond_ones_eyes:frayglass_shard",
+    "beyond_ones_eyes:frayglass_shard",
+    "beyond_ones_eyes:frayglass_shard",
+    "beyond_ones_eyes:frayglass_shard",
+    "beyond_ones_eyes:frayglass_shard",
+    "beyond_ones_eyes:frayglass_shard",
+    "beyond_ones_eyes:frayglass_shard"
+  ],
+  "result": {
+    "id": "beyond_ones_eyes:frayglass"
+  }
+}
