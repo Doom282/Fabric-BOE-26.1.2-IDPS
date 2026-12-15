@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "beyond_ones_eyes:realmglass_stopwatch"
+        "recipe": "beyond_ones_eyes:realm_rewinder"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -26,7 +26,7 @@
   ],
   "rewards": {
     "recipes": [
-      "beyond_ones_eyes:realmglass_stopwatch"
+      "beyond_ones_eyes:realm_rewinder"
     ]
   }
 }

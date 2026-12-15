@@ -1,5 +1,6 @@
 package net.doomxd.boe.componet;
 
+import com.mojang.serialization.Codec;
 import net.doomxd.boe.BeyondOnesEyes;
 import net.doomxd.boe.enchantment.ModEnchantmentEffects;
 import net.minecraft.core.Registry;
@@ -15,28 +16,30 @@ public class ModComponents {
 			DataComponentType.<Integer>builder().persistent(ExtraCodecs.NON_NEGATIVE_INT).networkSynchronized(ByteBufCodecs.VAR_INT).build()
 	);
 
-	public static final DataComponentType<Integer> STOPWATCH_POS_X_COMPONENT = Registry.register(
+	public static final DataComponentType<Double> STOPWATCH_POS_X_COMPONENT = Registry.register(
 			BuiltInRegistries.DATA_COMPONENT_TYPE,
-			BeyondOnesEyes.id("stopwatch_pos_x"),
-			DataComponentType.<Integer>builder().persistent(ExtraCodecs.NON_NEGATIVE_INT).networkSynchronized(ByteBufCodecs.VAR_INT).build()
+			BeyondOnesEyes.id("stopwatch_pos_x_component"),
+			DataComponentType.<Double>builder().persistent(Codec.DOUBLE).networkSynchronized(ByteBufCodecs.DOUBLE).build()
 	);
 
-	public static final DataComponentType<Integer> STOPWATCH_POS_Y_COMPONENT = Registry.register(
+	public static final DataComponentType<Double> STOPWATCH_POS_Y_COMPONENT = Registry.register(
 			BuiltInRegistries.DATA_COMPONENT_TYPE,
-			BeyondOnesEyes.id("stopwatch_pos_y"),
-			DataComponentType.<Integer>builder().persistent(ExtraCodecs.NON_NEGATIVE_INT).networkSynchronized(ByteBufCodecs.VAR_INT).build()
+			BeyondOnesEyes.id("stopwatch_pos_y_component"),
+			DataComponentType.<Double>builder().persistent(Codec.DOUBLE).networkSynchronized(ByteBufCodecs.DOUBLE).build()
 	);
 
-	public static final DataComponentType<Integer> STOPWATCH_POS_Z_COMPONENT = Registry.register(
+
+	public static final DataComponentType<Double> STOPWATCH_POS_Z_COMPONENT = Registry.register(
 			BuiltInRegistries.DATA_COMPONENT_TYPE,
-			BeyondOnesEyes.id("stopwatch_pos_z"),
-			DataComponentType.<Integer>builder().persistent(ExtraCodecs.NON_NEGATIVE_INT).networkSynchronized(ByteBufCodecs.VAR_INT).build()
+			BeyondOnesEyes.id("stopwatch_pos_z_component"),
+			DataComponentType.<Double>builder().persistent(Codec.DOUBLE).networkSynchronized(ByteBufCodecs.DOUBLE).build()
 	);
+
 
 	public static final DataComponentType<Integer> STOPWATCH_POS_DIM_COMPONENT = Registry.register(
 			BuiltInRegistries.DATA_COMPONENT_TYPE,
-			BeyondOnesEyes.id("stopwatch_pos_dim"),
-			DataComponentType.<Integer>builder().persistent(ExtraCodecs.NON_NEGATIVE_INT).networkSynchronized(ByteBufCodecs.VAR_INT).build()
+			BeyondOnesEyes.id("stopwatch_pos_dim_component"),
+			DataComponentType.<Integer>builder().persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT).build()
 	);
 
 	public static void initialize() {

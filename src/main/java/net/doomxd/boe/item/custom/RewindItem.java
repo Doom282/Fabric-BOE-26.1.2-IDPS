@@ -3,14 +3,8 @@ package net.doomxd.boe.item.custom;
 import net.doomxd.boe.componet.ModComponents;
 import net.doomxd.boe.datagen.ModDamageTypes;
 import net.doomxd.boe.effect.ModEffects;
-import net.minecraft.ChatFormatting;
-import net.minecraft.client.Minecraft;
-import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.data.worldgen.DimensionTypes;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -18,31 +12,18 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.dimension.BuiltinDimensionTypes;
 import net.minecraft.world.level.dimension.DimensionType;
-import net.minecraft.world.level.portal.TeleportTransition;
 
-import java.util.function.Consumer;
-
-public class StopwatchItem extends Item {
-    public StopwatchItem(Properties properties) {
+public class RewindItem extends Item {
+    public RewindItem(Properties properties) {
         super(properties);
     }
 
-/**
-    @Override
-    public void appendHoverText(ItemStack itemStack, TooltipContext context, TooltipDisplay display, Consumer<Component> builder, TooltipFlag tooltipFlag) {
-        builder.accept(Component.translatable("item.beyond_ones_eyes.realmglass_stopwatch.info").withStyle(ChatFormatting.GOLD));
-
-    }
- **/
 
     @Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
+
         DimensionType dimensionType;
         int safety = 30;
         if(!player.isShiftKeyDown()) {
@@ -57,9 +38,9 @@ public class StopwatchItem extends Item {
                         Math.random() - 0.5,
                         Math.random() - 0.5);
             }
-            player.getItemInHand(hand).set(ModComponents.STOPWATCH_POS_X_COMPONENT, (int) player.getX());
-            player.getItemInHand(hand).set(ModComponents.STOPWATCH_POS_Y_COMPONENT, (int) player.getY());
-            player.getItemInHand(hand).set(ModComponents.STOPWATCH_POS_Z_COMPONENT, (int) player.getZ());
+            player.getItemInHand(hand).set(ModComponents.STOPWATCH_POS_X_COMPONENT, player.getX());
+            player.getItemInHand(hand).set(ModComponents.STOPWATCH_POS_Y_COMPONENT, player.getY());
+            player.getItemInHand(hand).set(ModComponents.STOPWATCH_POS_Z_COMPONENT, player.getZ());
             if(level.dimension() == Level.OVERWORLD) {
                 player.getItemInHand(hand).set(ModComponents.STOPWATCH_POS_DIM_COMPONENT, 1);
             }
@@ -78,9 +59,9 @@ public class StopwatchItem extends Item {
                                 (level.dimension() == Level.NETHER && player.getItemInHand(hand).get(ModComponents.STOPWATCH_POS_DIM_COMPONENT) == 2)||
                                 (level.dimension() == Level.OVERWORLD && player.getItemInHand(hand).get(ModComponents.STOPWATCH_POS_DIM_COMPONENT) == 1)
                         )) {
-            int x;
-            int y;
-            int z;
+            double x;
+            double y;
+            double z;
             x = player.getItemInHand(hand).get(ModComponents.STOPWATCH_POS_X_COMPONENT);
             y = player.getItemInHand(hand).get(ModComponents.STOPWATCH_POS_Y_COMPONENT);
             z = player.getItemInHand(hand).get(ModComponents.STOPWATCH_POS_Z_COMPONENT);

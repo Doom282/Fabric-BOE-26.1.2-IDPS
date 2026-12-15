@@ -54,7 +54,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .group("lesolite")
                         .save(output);
 
-                shaped(RecipeCategory.MISC, ModItems.REALMGLASS_STOPWATCH)
+                shaped(RecipeCategory.MISC, ModItems.REALM_REWINDER)
                         .pattern("RLR")
                         .pattern("LTL")
                         .pattern("RLR")

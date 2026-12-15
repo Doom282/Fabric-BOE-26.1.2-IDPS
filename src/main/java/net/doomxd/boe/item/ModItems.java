@@ -21,7 +21,7 @@ public class ModItems {
     public static final Item ELSEWHERE_GLASS = registerItem("elsewhere_glass", ElsewhereglassItem::new);
     public static final Item REALMGLASS_SHARD = registerItem("realmglass_shard", RealmglassItem::new);
     public static final Item REALMGLASS= registerItem("realmglass", RealmglassItem::new);
-    public static final Item REALMGLASS_STOPWATCH= registerItem("realmglass_stopwatch", StopwatchItem::new);
+    public static final Item REALM_REWINDER= registerItem("realm_rewinder", RewindItem::new);
 
 
     public static final Item LESOLITE_POOR_LENS = registerItem("lesolite_poor_lens", properties -> new LenseItem(properties.durability(32), 1));
