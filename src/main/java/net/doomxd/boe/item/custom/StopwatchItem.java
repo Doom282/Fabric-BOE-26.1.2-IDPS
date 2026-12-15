@@ -4,6 +4,7 @@ import net.doomxd.boe.componet.ModComponents;
 import net.doomxd.boe.datagen.ModDamageTypes;
 import net.doomxd.boe.effect.ModEffects;
 import net.minecraft.ChatFormatting;
+import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.data.worldgen.DimensionTypes;
@@ -43,6 +44,7 @@ public class StopwatchItem extends Item {
     @Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
         DimensionType dimensionType;
+        int safety = 30;
         if(!player.isShiftKeyDown()) {
             level.playSound(player, player.getX(), player.getY(), player.getZ(), SoundEvents.RESPAWN_ANCHOR_CHARGE, SoundSource.PLAYERS, 1.0F, 1.0F);
             for (int i = 0; i < 18; i++) {
@@ -105,17 +107,48 @@ public class StopwatchItem extends Item {
             }
             level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 1.0F, 1.0F);
             player.resetFallDistance();
+            double cos = Math.abs(player.getX());
+            double sin = Math.abs(player.getZ());
             player.teleportTo(x, y, z);
             player.addEffect(new MobEffectInstance(ModEffects.SHIFTED, 30,0));
             if(level instanceof ServerLevel serverLevel) {
-                int cos = Math.abs(Math.abs(player.getItemInHand(hand).get(ModComponents.STOPWATCH_POS_X_COMPONENT)) - (int)Math.abs(player.getX()));
-                int sin = Math.abs(Math.abs(player.getItemInHand(hand).get(ModComponents.STOPWATCH_POS_Z_COMPONENT)) - (int)Math.abs(player.getZ()));
+
+                double cos2 = Math.abs(player.getItemInHand(hand).get(ModComponents.STOPWATCH_POS_X_COMPONENT));
+                double cos3 = Math.abs(cos-cos2);
+                ;
+                double sin2 = Math.abs(player.getItemInHand(hand).get(ModComponents.STOPWATCH_POS_Z_COMPONENT));
+                double sin3 = Math.abs(sin-sin2);
 
 
-                int amt = (int)(Math.sqrt(cos^2 + sin^2));
                 int dmg = 19;
+                double divergence = cos3;
+                if(sin3>cos3)
+                {
+                    divergence = sin3;
+                }
+
+                if(divergence<=safety)
+                {
+                    dmg=0;
+                }
+                else
+                {
+                    divergence/=10;
+
+                    if(divergence>=19)
+                    {
+                        divergence=19;
+                    }
+                    else
+                    {
+                        dmg=(int)divergence;
+                    }
+                }
+
+
 
                 player.hurtServer(serverLevel, ModDamageTypes.create(level, ModDamageTypes.FRAY), dmg);
+
             }
             return InteractionResult.SUCCESS;
         }
