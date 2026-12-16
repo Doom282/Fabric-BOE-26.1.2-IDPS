@@ -3,7 +3,10 @@ package net.doomxd.boe.mixin;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import net.doomxd.boe.attachment.ModAttachments;
 import net.doomxd.boe.effect.ModEffects;
+import net.doomxd.boe.item.ModItems;
 import net.minecraft.client.Minecraft;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Avatar;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -35,6 +38,13 @@ abstract class PlayerMixin extends Avatar {
             boolean playerShifted = this.hasEffect(ModEffects.SHIFTED);
             boolean sameShift = entityShifted == playerShifted;
             if(!sameShift) {
+                if(!entityShifted && playerShifted && this.getItemInHand(InteractionHand.MAIN_HAND).is(ModItems.REALMBREAKER)) {
+                    this.addEffect(new MobEffectInstance(ModEffects.SHIFTED, 0, 0));
+                    this.removeEffect(ModEffects.SHIFTED);
+                    this.addEffect(new MobEffectInstance(ModEffects.FRAYING, 200, 4 ));
+                    entity1.addEffect(new MobEffectInstance(ModEffects.FRAYING, 200, 4 ));
+                    return false;
+                }
                 return true;
             }
         }
