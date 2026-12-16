@@ -42,6 +42,7 @@ public class ModCreativeModeTabs {
                 output.accept(ModBlocks.GILDED_FRAYGLASS_WILLOW_LOG);
                 output.accept(ModBlocks.FRAYING_FERN_BLOCK);
                 output.accept(ModItems.REALM_REWINDER);
+                output.accept(ModItems.REALMBREAKER);
             }).build());
 
     public static void registerModCreativeModeTabs()

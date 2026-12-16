@@ -2,18 +2,27 @@ package net.doomxd.boe.item;
 
 import net.doomxd.boe.BeyondOnesEyes;
 import net.doomxd.boe.item.custom.*;
+import net.doomxd.boe.toolmaterial.ModToolMaterials;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ToolMaterial;
+import net.minecraft.world.level.block.Block;
 
 import java.util.function.Function;
 
 public class ModItems {
+
+
+    public static final Item REALMBREAKER = registerItem(
+            "realmbreaker",properties -> new Item(properties.axe(ModToolMaterials.REALMGLASS_TOOL_MATERIAL,5.0F, -3.0F)));
+
     public static final Item LESOLITE = registerItem("lesolite", Item::new);
     public static final Item FRAYGLASS_SHARD = registerItem("frayglass_shard", FrayglassItem::new);
     public static final Item FRAYGLASS= registerItem("frayglass", FrayglassItem::new);
@@ -22,9 +31,12 @@ public class ModItems {
     public static final Item REALMGLASS_SHARD = registerItem("realmglass_shard", RealmglassItem::new);
     public static final Item REALMGLASS= registerItem("realmglass", RealmglassItem::new);
     public static final Item REALM_REWINDER= registerItem("realm_rewinder", RewindItem::new);
-
-
     public static final Item LESOLITE_POOR_LENS = registerItem("lesolite_poor_lens", properties -> new LenseItem(properties.durability(32), 1));
+
+
+
+
+
     public static ResourceKey<Item> getRK(Item item)
     {
         return BuiltInRegistries.ITEM.getResourceKey(item).get();

@@ -53,5 +53,7 @@ public class ModModelProvider extends FabricModelProvider {
         itemModelGenerators.generateFlatItem(ModItems.ELSEWHERE_GLASS, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.REALMGLASS, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.REALMGLASS_SHARD, ModelTemplates.FLAT_ITEM);
+
+        itemModelGenerators.generateFlatItem(ModItems.REALMBREAKER, ModelTemplates.FLAT_HANDHELD_ITEM);
     }
 }

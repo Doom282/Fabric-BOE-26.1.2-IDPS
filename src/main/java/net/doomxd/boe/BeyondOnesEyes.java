@@ -12,6 +12,7 @@ import net.doomxd.boe.item.ModItems;
 import net.doomxd.boe.networking.ModPackets;
 import net.doomxd.boe.timer.ModAddEffectTimer;
 import net.doomxd.boe.timer.ModRemoveEffectTimer;
+import net.doomxd.boe.toolmaterial.ModToolMaterials;
 import net.doomxd.boe.worldgen.gen.ModWorldGeneration;
 import net.fabricmc.api.ModInitializer;
 
@@ -34,6 +35,7 @@ public class BeyondOnesEyes implements ModInitializer {
 		// However, some things (like resources) may still be uninitialized.
 		// Proceed with mild caution.
 
+		ModToolMaterials.registerToolMaterials();
 		ModEnchantmentEffects.registerModEnchantmentEffects();
 		ModComponents.initialize();
 		ModCreativeModeTabs.registerModCreativeModeTabs();
