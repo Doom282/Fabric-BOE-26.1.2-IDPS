@@ -21,7 +21,7 @@ public class ModItems {
 
 
     public static final Item REALMBREAKER = registerItem(
-            "realmbreaker",properties -> new Item(properties.axe(ModToolMaterials.REALMGLASS_TOOL_MATERIAL,5.0F, -3.0F)));
+            "realmbreaker",properties -> new Item(properties.axe(ModToolMaterials.REALMGLASS_TOOL_MATERIAL,14.0F, -3.5F)));
 
     public static final Item LESOLITE = registerItem("lesolite", Item::new);
     public static final Item FRAYGLASS_SHARD = registerItem("frayglass_shard", FrayglassItem::new);

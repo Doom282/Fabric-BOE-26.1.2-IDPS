@@ -15,11 +15,11 @@ public class ModToolMaterials {
 
     public static final ToolMaterial REALMGLASS_TOOL_MATERIAL = new ToolMaterial(
             BlockTags.INCORRECT_FOR_DIAMOND_TOOL, // incorrect blocks for drops
-            20, // durability
+            20000, // durability
             5.0F, // speed
-            1.5F, // attack damage bonus
+            0F, // attack damage bonus
             22, // enchantment value
-            ItemTags.BEACON_PAYMENT_ITEMS // repair items
+            ModTags.Items.REPAIRS_REALMGLASS// repair items
     );
     public static void registerToolMaterials() {}
 }
