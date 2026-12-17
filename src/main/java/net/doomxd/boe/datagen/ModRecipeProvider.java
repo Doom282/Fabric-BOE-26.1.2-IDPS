@@ -65,6 +65,16 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .group("realmglass_stopwatch")
                         .save(output);
 
+                shaped(RecipeCategory.MISC, ModItems.REALMBREAKER)
+                        .pattern("RR")
+                        .pattern("TR")
+                        .pattern("T ")
+                        .define('R', ModItems.REALMGLASS )
+                        .define('T', ModItems.ELSEWHERE_GLASS)
+                        .unlockedBy(getHasName(ModItems.REALMGLASS), has(ModItems.REALMGLASS))
+                        .group("realmbreaker")
+                        .save(output);
+
 
                 shaped(RecipeCategory.MISC, ModBlocks.ELSEWHERE_BARRIER.asItem())
                         .pattern("RL")

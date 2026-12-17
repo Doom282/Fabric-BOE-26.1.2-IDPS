@@ -41,7 +41,7 @@ abstract class PlayerMixin extends Avatar {
                 if(!entityShifted && playerShifted && this.getItemInHand(InteractionHand.MAIN_HAND).is(ModItems.REALMBREAKER)) {
                     this.addEffect(new MobEffectInstance(ModEffects.SHIFTED, 0, 0));
                     this.removeEffect(ModEffects.SHIFTED);
-                    this.addEffect(new MobEffectInstance(ModEffects.FRAYING, 200, 4 ));
+                    this.addEffect(new MobEffectInstance(ModEffects.FRAYING, 200, 4));
                     entity1.addEffect(new MobEffectInstance(ModEffects.FRAYING, 200, 4 ));
                     return false;
                 }

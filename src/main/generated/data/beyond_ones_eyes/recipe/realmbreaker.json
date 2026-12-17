@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "realmbreaker",
+  "key": {
+    "R": "beyond_ones_eyes:realmglass",
+    "T": "beyond_ones_eyes:elsewhere_glass"
+  },
+  "pattern": [
+    "RR",
+    "TR",
+    "T "
+  ],
+  "result": {
+    "id": "beyond_ones_eyes:realmbreaker"
+  }
+}
