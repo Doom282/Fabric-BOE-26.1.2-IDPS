@@ -15,18 +15,20 @@ import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
 
 public class RealmglassItem extends Item {
-    public RealmglassItem(Properties properties) {
+    int d;
+    public RealmglassItem(Properties properties, int duration) {
         super(properties);
+        d = duration;
     }
 
     @Override
     public void inventoryTick(ItemStack itemStack, ServerLevel level, Entity owner, @Nullable EquipmentSlot slot) {
         if(owner instanceof LivingEntity livingEntity)
         {
+            livingEntity.addEffect(new MobEffectInstance(MobEffects.WITHER, 100, 3));
             if(!livingEntity.hasEffect(ModEffects.SHIFTED))
             {
-                livingEntity.addEffect(new MobEffectInstance(MobEffects.WITHER, 20, 2));
-                if(level.getRandom().nextInt(0,24) >=22)
+                if(level.getRandom().nextInt(0,d) >=d-1)
                 {
                     itemStack.shrink(1);
                     BlockPos pos = owner.blockPosition();

@@ -15,8 +15,10 @@ import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
 
 public class FrayglassItem extends Item {
-    public FrayglassItem(Properties properties) {
+    int d;
+    public FrayglassItem(Properties properties, int duration) {
         super(properties);
+        d = duration;
     }
 
     @Override
@@ -25,8 +27,7 @@ public class FrayglassItem extends Item {
         {
             if(livingEntity.hasEffect(ModEffects.SHIFTED))
             {
-                livingEntity.addEffect(new MobEffectInstance(MobEffects.POISON, 20, 2));
-                if(level.getRandom().nextInt(0,24) >=22)
+                if(level.getRandom().nextInt(0,d) >=d-1)
                 {
                     itemStack.shrink(1);
                     BlockPos pos = owner.blockPosition();
