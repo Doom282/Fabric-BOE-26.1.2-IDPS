@@ -43,6 +43,7 @@ public class ModModelProvider extends FabricModelProvider {
     public void generateItemModels(ItemModelGenerators itemModelGenerators) {
         itemModelGenerators.generateFlatItem(ModItems.LESOLITE, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.REALM_REWINDER, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ModItems.WEAVERIPPER, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.LESOLITE_POOR_LENS, ModelTemplates.FLAT_ITEM);
 
         itemModelGenerators.generateFlatItem(ModItems.FRAYGLASS, ModelTemplates.FLAT_ITEM);

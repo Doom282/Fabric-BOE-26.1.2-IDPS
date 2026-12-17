@@ -24,6 +24,7 @@ public class ModItems {
             "realmbreaker",properties -> new Item(properties.axe(ModToolMaterials.REALMGLASS_TOOL_MATERIAL,14.0F, -3.5F)));
 
     public static final Item LESOLITE = registerItem("lesolite", Item::new);
+    public static final Item WEAVERIPPER = registerItem("weaveripper", PursuitItem::new);
     public static final Item FRAYGLASS_SHARD = registerItem("frayglass_shard", properties -> new FrayglassItem(properties, 120));
     public static final Item FRAYGLASS= registerItem("frayglass", properties -> new FrayglassItem(properties, 500));
     public static final Item ELSEWHERE_GLASS_SHARD = registerItem("elsewhere_glass_shard", properties -> new ElsewhereglassItem(properties, 120));
@@ -32,9 +33,6 @@ public class ModItems {
     public static final Item REALMGLASS= registerItem("realmglass", properties -> new FrayglassItem(properties, 500));
     public static final Item REALM_REWINDER= registerItem("realm_rewinder", RewindItem::new);
     public static final Item LESOLITE_POOR_LENS = registerItem("lesolite_poor_lens", properties -> new LenseItem(properties.durability(32), 1));
-
-
-
 
 
     public static ResourceKey<Item> getRK(Item item)
