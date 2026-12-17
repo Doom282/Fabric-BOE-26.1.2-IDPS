@@ -32,7 +32,6 @@ public class PursuitItem extends Item {
                 level.playSound(player, player.getX(), player.getY(), player.getZ(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 1.0F, 1.0F);
                 level.playSound(player, enemy.getX(), enemy.getY(), enemy.getZ(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 1.0F, 1.0F);
 
-                for (int i = 0; i < 20; i++) {
                     level.addParticle(ParticleTypes.PORTAL,
                             player.getX()+Math.random(),
                             player.getY()+Math.random(),
