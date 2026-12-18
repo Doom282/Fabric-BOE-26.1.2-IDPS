@@ -30,7 +30,7 @@ public class ModItems {
     public static final Item ELSEWHERE_GLASS_SHARD = registerItem("elsewhere_glass_shard", properties -> new ElsewhereglassItem(properties, 120));
     public static final Item ELSEWHERE_GLASS = registerItem("elsewhere_glass", properties -> new ElsewhereglassItem(properties, 500));
     public static final Item REALMGLASS_SHARD = registerItem("realmglass_shard", properties -> new RealmglassItem(properties, 120));
-    public static final Item REALMGLASS= registerItem("realmglass", properties -> new FrayglassItem(properties, 500));
+    public static final Item REALMGLASS= registerItem("realmglass", properties -> new RealmglassItem(properties, 500));
     public static final Item REALM_REWINDER= registerItem("realm_rewinder", RewindItem::new);
     public static final Item LESOLITE_POOR_LENS = registerItem("lesolite_poor_lens", properties -> new LenseItem(properties.durability(32), 1));
 

@@ -5,6 +5,9 @@ import net.doomxd.boe.attachment.ModAttachments;
 import net.doomxd.boe.effect.ModEffects;
 import net.doomxd.boe.item.ModItems;
 import net.minecraft.client.Minecraft;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Avatar;
@@ -43,6 +46,19 @@ abstract class PlayerMixin extends Avatar {
                     this.removeEffect(ModEffects.SHIFTED);
                     this.addEffect(new MobEffectInstance(ModEffects.FRAYING, 200, 4));
                     entity1.addEffect(new MobEffectInstance(ModEffects.FRAYING, 200, 4 ));
+                    this.playSound(SoundEvents.ENDERMAN_TELEPORT, 1.0F, 1.0F);
+                    this.level().playSound(this, this.getX(), this.getY(), this.getZ(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 1.0F, 1.0F);
+                    for(int i = 0; i < 21; ++i) {
+                        this.level().addParticle(ParticleTypes.PORTAL,
+                                this.getX() + Math.random(),
+                                this.getY() + Math.random(),
+                                this.getZ() + Math.random(),
+
+                                Math.random() - 0.5,
+                                Math.random() - 0.5,
+                                Math.random() - 0.5);
+
+                    }
                     return false;
                 }
                 return true;

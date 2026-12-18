@@ -27,11 +27,11 @@ public class ElsewhereglassItem extends Item {
 
             if(livingEntity.hasEffect(ModEffects.SHIFTED))
             {
-                livingEntity.addEffect(new MobEffectInstance(MobEffects.WITHER, 100, 2));
+                livingEntity.addEffect(new MobEffectInstance(MobEffects.WITHER, 40, 2));
             }
             else
             {
-                livingEntity.addEffect(new MobEffectInstance(MobEffects.POISON, 100, 2));
+                livingEntity.addEffect(new MobEffectInstance(MobEffects.POISON, 60, 2));
             }
         }
 

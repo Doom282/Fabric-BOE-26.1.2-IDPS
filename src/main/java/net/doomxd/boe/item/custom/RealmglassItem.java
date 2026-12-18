@@ -25,7 +25,7 @@ public class RealmglassItem extends Item {
     public void inventoryTick(ItemStack itemStack, ServerLevel level, Entity owner, @Nullable EquipmentSlot slot) {
         if(owner instanceof LivingEntity livingEntity)
         {
-            livingEntity.addEffect(new MobEffectInstance(MobEffects.WITHER, 100, 3));
+            livingEntity.addEffect(new MobEffectInstance(MobEffects.WITHER, 40, 3));
             if(!livingEntity.hasEffect(ModEffects.SHIFTED))
             {
                 if(level.getRandom().nextInt(0,d) >=d-1)

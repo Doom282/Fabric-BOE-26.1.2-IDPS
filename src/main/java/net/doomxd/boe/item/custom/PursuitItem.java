@@ -24,36 +24,36 @@ public class PursuitItem extends Item {
 
     @Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
-        if(player.getLastHurtMob() != null) {
+        if (player.getLastHurtMob() != null) {
             LivingEntity enemy = player.getLastHurtMob();
 
-            if(player.level().dimension() == enemy.level().dimension()) {
+            if (player.level().dimension() == enemy.level().dimension()) {
                 player.playSound(SoundEvents.ENDERMAN_TELEPORT, 1.0F, 1.0F);
                 level.playSound(player, player.getX(), player.getY(), player.getZ(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 1.0F, 1.0F);
                 level.playSound(player, enemy.getX(), enemy.getY(), enemy.getZ(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 1.0F, 1.0F);
-
+                for(int i = 0; i < 21; ++i) {
                     level.addParticle(ParticleTypes.PORTAL,
-                            player.getX()+Math.random(),
-                            player.getY()+Math.random(),
-                            player.getZ()+Math.random(),
+                            player.getX() + Math.random(),
+                            player.getY() + Math.random(),
+                            player.getZ() + Math.random(),
 
                             Math.random() - 0.5,
                             Math.random() - 0.5,
                             Math.random() - 0.5);
 
                     level.addParticle(ParticleTypes.PORTAL,
-                            enemy.getX()+Math.random(),
-                            enemy.getY()+Math.random(),
-                            enemy.getZ()+Math.random(),
+                            enemy.getX() + Math.random(),
+                            enemy.getY() + Math.random(),
+                            enemy.getZ() + Math.random(),
 
                             Math.random() - 0.5,
                             Math.random() - 0.5,
                             Math.random() - 0.5);
                 }
-                player.teleportTo(enemy.getX(), enemy.getY(), enemy.getZ());
-                return InteractionResult.SUCCESS;
             }
+            player.teleportTo(enemy.getX(), enemy.getY(), enemy.getZ());
+            return InteractionResult.SUCCESS;
         }
         return InteractionResult.FAIL;
+        }
     }
-}
