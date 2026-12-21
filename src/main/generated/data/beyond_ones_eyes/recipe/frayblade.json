@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "frayblade",
+  "key": {
+    "R": "beyond_ones_eyes:frayglass",
+    "T": "beyond_ones_eyes:elsewhere_glass"
+  },
+  "pattern": [
+    "R",
+    "R",
+    "T"
+  ],
+  "result": {
+    "id": "beyond_ones_eyes:frayblade"
+  }
+}
