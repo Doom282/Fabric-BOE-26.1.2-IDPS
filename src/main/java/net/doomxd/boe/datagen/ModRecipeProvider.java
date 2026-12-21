@@ -71,8 +71,18 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .pattern("T ")
                         .define('R', ModItems.REALMGLASS )
                         .define('T', ModItems.ELSEWHERE_GLASS)
-                        .unlockedBy(getHasName(ModItems.REALMGLASS), has(ModItems.REALMGLASS))
+                        .unlockedBy(getHasName(ModItems.REALMGLASS_SHARD), has(ModItems.REALMGLASS_SHARD))
                         .group("realmbreaker")
+                        .save(output);
+
+                shaped(RecipeCategory.MISC, ModItems.FRAYBLADE)
+                        .pattern("R")
+                        .pattern("R")
+                        .pattern("T")
+                        .define('R', ModItems.FRAYGLASS )
+                        .define('T', ModItems.ELSEWHERE_GLASS)
+                        .unlockedBy(getHasName(ModItems.FRAYGLASS_SHARD), has(ModItems.FRAYGLASS_SHARD))
+                        .group("frayblade")
                         .save(output);
 
 

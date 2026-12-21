@@ -5,6 +5,7 @@ import net.doomxd.boe.datagen.ModDamageTypes;
 import net.doomxd.boe.effect.ModEffects;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -29,6 +30,11 @@ public class PursuitItem extends Item {
 
             if (player.level().dimension() == enemy.level().dimension()) {
                 player.playSound(SoundEvents.ENDERMAN_TELEPORT, 1.0F, 1.0F);
+                player.addEffect(new MobEffectInstance(ModEffects.SHIFTED, 30,0));
+                if(player instanceof ServerPlayer player1)
+                {
+                    player1.hurtServer(player1.level(), ModDamageTypes.create(player1.level(), ModDamageTypes.FRAY), 2.5F);
+                }
                 level.playSound(player, player.getX(), player.getY(), player.getZ(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 1.0F, 1.0F);
                 level.playSound(player, enemy.getX(), enemy.getY(), enemy.getZ(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 1.0F, 1.0F);
                 for(int i = 0; i < 21; ++i) {

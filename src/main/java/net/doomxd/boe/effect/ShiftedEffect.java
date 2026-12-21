@@ -79,8 +79,14 @@ public class ShiftedEffect extends MobEffect {
 
     @Override
     public void onEffectRemoved(MobEffectInstance effectInstance, LivingEntity entity) {
-        if(!entity.hasEffect(MobEffects.DARKNESS) && !(entity.getEffect(ModEffects.SHIFTED).getDuration() <=0))
+        if(entity.getAttached(ModAttachments.SHOULD_CLEAR) == null)
         {
+            entity.setAttached(ModAttachments.SHOULD_CLEAR, false);
+        }
+
+        if(!entity.getAttached(ModAttachments.SHOULD_CLEAR) && !(entity.getEffect(ModEffects.SHIFTED).getDuration() <=0))
+        {
+
             if(entity instanceof ServerPlayer player)
             {
                 if(!player.gameMode.isCreative() && !(Objects.requireNonNull(player.getEffect(ModEffects.SHIFTED)).getAmplifier() == 12))
@@ -95,7 +101,13 @@ public class ShiftedEffect extends MobEffect {
             }
         }
         entity.setAttached(ModAttachments.IS_SHIFTED, false);
-        super.onEffectRemoved(effectInstance, entity);
+    }
+
+    public static void clearShifted(LivingEntity attacker)
+    {
+        attacker.setAttached(ModAttachments.SHOULD_CLEAR, true);
+        attacker.removeEffect(ModEffects.SHIFTED);
+        attacker.setAttached(ModAttachments.SHOULD_CLEAR, false);
     }
 
     @Override

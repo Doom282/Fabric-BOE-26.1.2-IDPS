@@ -1,6 +1,7 @@
 package net.doomxd.boe.item;
 
 import net.doomxd.boe.BeyondOnesEyes;
+import net.doomxd.boe.block.custom.FrayingFernBlock;
 import net.doomxd.boe.item.custom.*;
 import net.doomxd.boe.toolmaterial.ModToolMaterials;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
@@ -21,7 +22,9 @@ public class ModItems {
 
 
     public static final Item REALMBREAKER = registerItem(
-            "realmbreaker",properties -> new Item(properties.axe(ModToolMaterials.REALMGLASS_TOOL_MATERIAL,14.0F, -3.5F)));
+            "realmbreaker",properties -> new RealmbreakerItem(ModToolMaterials.REALMGLASS_TOOL_MATERIAL,14.0F, -3.5F, properties));
+    public static final Item FRAYBLADE= registerItem(
+            "frayblade",properties -> new FraybladeItem(properties.axe(ModToolMaterials.REALMGLASS_TOOL_MATERIAL,8.5F, -2.4F)));
 
     public static final Item LESOLITE = registerItem("lesolite", Item::new);
     public static final Item WEAVERIPPER = registerItem("weaveripper", PursuitItem::new);

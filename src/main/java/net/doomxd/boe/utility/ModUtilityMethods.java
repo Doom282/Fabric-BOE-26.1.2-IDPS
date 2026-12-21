@@ -62,4 +62,6 @@ public class ModUtilityMethods {
         player.addEffect(woozy);
         ModAddEffectTimer.INSTANCE.addEffectTimer(10, blind, player);
     }
+
+
 }

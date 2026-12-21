@@ -63,13 +63,13 @@ public class FrayingEffect extends MobEffect {
         if(entity.level() instanceof ServerLevel lvl) {
             if(!entity.hasEffect(ModEffects.SHIFTED))
             {
-                entity.hurtServer(lvl, ModDamageTypes.create(entity.level(), ModDamageTypes.FRAY), effectInstance.getAmplifier()+1);
+                entity.hurtServer(lvl, ModDamageTypes.create(entity.level(), ModDamageTypes.FRAY), (float)(effectInstance.getAmplifier()+1)/2);
                 lvl.playSound(null, entity.blockPosition(), SoundEvents.GLASS_BREAK, SoundSource.PLAYERS, 0.5F, 1F);
-                entity.addEffect(new MobEffectInstance(ModEffects.SHIFTED, 25, 0, false, true));
+                entity.addEffect(new MobEffectInstance(ModEffects.SHIFTED, 50, 0, false, true));
                 ModUtilityMethods.fadeWithout(entity);
             }
             else {
-                entity.hurtServer(lvl, ModDamageTypes.create(entity.level(), ModDamageTypes.FRAY), (effectInstance.getAmplifier()+1)*2);
+                entity.hurtServer(lvl, ModDamageTypes.create(entity.level(), ModDamageTypes.FRAY), (effectInstance.getAmplifier()+1));
                 lvl.playSound(null, entity.blockPosition(), SoundEvents.GLASS_BREAK, SoundSource.PLAYERS, 0.5F, 1F);
 
             }

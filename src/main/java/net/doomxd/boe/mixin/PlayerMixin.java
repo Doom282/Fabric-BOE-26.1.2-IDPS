@@ -42,23 +42,6 @@ abstract class PlayerMixin extends Avatar {
             boolean sameShift = entityShifted == playerShifted;
             if(!sameShift) {
                 if(!entityShifted && playerShifted && this.getItemInHand(InteractionHand.MAIN_HAND).is(ModItems.REALMBREAKER)) {
-                    this.addEffect(new MobEffectInstance(ModEffects.SHIFTED, 0, 0));
-                    this.removeEffect(ModEffects.SHIFTED);
-                    this.addEffect(new MobEffectInstance(ModEffects.FRAYING, 200, 4));
-                    entity1.addEffect(new MobEffectInstance(ModEffects.FRAYING, 200, 4 ));
-                    this.playSound(SoundEvents.ENDERMAN_TELEPORT, 1.0F, 1.0F);
-                    this.level().playSound(this, this.getX(), this.getY(), this.getZ(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 1.0F, 1.0F);
-                    for(int i = 0; i < 21; ++i) {
-                        this.level().addParticle(ParticleTypes.PORTAL,
-                                this.getX() + Math.random(),
-                                this.getY() + Math.random(),
-                                this.getZ() + Math.random(),
-
-                                Math.random() - 0.5,
-                                Math.random() - 0.5,
-                                Math.random() - 0.5);
-
-                    }
                     return false;
                 }
                 return true;

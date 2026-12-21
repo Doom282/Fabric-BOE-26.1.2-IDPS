@@ -43,6 +43,7 @@ public class ModCreativeModeTabs {
                 output.accept(ModBlocks.FRAYING_FERN_BLOCK);
                 output.accept(ModItems.REALM_REWINDER);
                 output.accept(ModItems.REALMBREAKER);
+                output.accept(ModItems.FRAYBLADE);
                 output.accept(ModItems.WEAVERIPPER);
             }).build());
 

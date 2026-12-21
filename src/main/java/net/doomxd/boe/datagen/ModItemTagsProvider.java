@@ -38,6 +38,9 @@ public class ModItemTagsProvider extends FabricTagsProvider.ItemTagsProvider {
         tag(ItemTags.AXES)
                 .add(ModItems.getRK(ModItems.REALMBREAKER));
 
+        tag(ItemTags.SWORDS)
+        .add(ModItems.getRK(ModItems.FRAYBLADE));
+
         tag(ItemTags.PLANKS)
                 .add(ModItems.getRK(ModBlocks.ELSEWHERE_WOOD_PLANKS.asItem()))
                 .add(ModItems.getRK(ModBlocks.FRAYGLASS_WILLOW_WOOD_PLANKS.asItem()))

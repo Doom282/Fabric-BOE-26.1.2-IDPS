@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_realmglass": {
+    "has_realmglass_shard": {
       "conditions": {
         "items": [
           {
-            "items": "beyond_ones_eyes:realmglass"
+            "items": "beyond_ones_eyes:realmglass_shard"
           }
         ]
       },
@@ -21,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_realmglass"
+      "has_realmglass_shard"
     ]
   ],
   "rewards": {
