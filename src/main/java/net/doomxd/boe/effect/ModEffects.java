@@ -16,6 +16,9 @@ public class ModEffects {
     public static final Holder<MobEffect> FRAYING = registerMobEffect("fraying",
             new FrayingEffect(MobEffectCategory.HARMFUL, 9154528));
 
+    public static final Holder<MobEffect> SIPHONING = registerMobEffect("siphoning",
+            new SiphoningEffect(MobEffectCategory.BENEFICIAL, 5797459));
+
     private static Holder<MobEffect> registerMobEffect(String name, MobEffect effect)
     {
         return Registry.registerForHolder(BuiltInRegistries.MOB_EFFECT, Identifier.fromNamespaceAndPath(BeyondOnesEyes.MOD_ID, name), effect);
