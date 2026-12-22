@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "weaveripper",
+  "key": {
+    "L": "beyond_ones_eyes:elsewhere_glass_shard",
+    "R": "beyond_ones_eyes:elsewhere_glass",
+    "T": "beyond_ones_eyes:frayglass"
+  },
+  "pattern": [
+    " LR",
+    "LTL",
+    "RL "
+  ],
+  "result": {
+    "id": "beyond_ones_eyes:weaveripper"
+  }
+}
