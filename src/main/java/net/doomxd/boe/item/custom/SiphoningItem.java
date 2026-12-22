@@ -31,7 +31,7 @@ public class SiphoningItem extends Item {
     public SiphoningItem(Properties properties, int tier) {
         super(properties);
         siphon = new MobEffectInstance(ModEffects.SIPHONING, -1, tier, true, true);
-        nyoom = new MobEffectInstance(MobEffects.SPEED, 5, 40, false, false);
+        nyoom = new MobEffectInstance(MobEffects.SPEED, 5, 20, false, false);
         ouchie = new MobEffectInstance(MobEffects.WITHER, 40, 0, false, false);
         //nyoom = new MobEffectInstance(MobEffects.SPEED, 3, 30, true, false);
     }
@@ -111,25 +111,6 @@ public class SiphoningItem extends Item {
 
 
     @Override
-    public void inventoryTick(ItemStack itemStack, ServerLevel level, Entity owne, @Nullable EquipmentSlot slot) {
-        if(owne instanceof LivingEntity owner) {
-            if (owner.hasEffect(ModEffects.SIPHONING) && (slot == EquipmentSlot.MAINHAND || slot == EquipmentSlot.OFFHAND)) {
-                for(int i = 0; i < 21; ++i) {
-                    owner.level().addParticle(ParticleTypes.ENCHANT,
-                            owner.getX() + Math.random(),
-                            owner.getY() + Math.random(),
-                            owner.getZ() + Math.random(),
-
-                            Math.random() - 0.5,
-                            Math.random() - 0.5,
-                            Math.random() - 0.5);
-                }
-            }
-        }
-
-    }
-
-    @Override
     public void onUseTick(Level level, LivingEntity entity, ItemStack itemStack, int ticksRemaining) {
         entity.addEffect(nyoom);
         entity.addEffect(ouchie);
@@ -137,14 +118,16 @@ public class SiphoningItem extends Item {
         {
             serverPlayer.hurtServer(serverPlayer.level(), ModDamageTypes.create(entity.level(), ModDamageTypes.FRAY), 0.5F);
             for(int i = 0; i < 21; ++i) {
-                serverPlayer.level().addParticle(ParticleTypes.ENCHANT,
-                        serverPlayer.getX() + Math.random(),
-                        serverPlayer.getY() + Math.random(),
-                        serverPlayer.getZ() + Math.random(),
+                serverPlayer.level().sendParticles(ParticleTypes.ENCHANT,
+                        serverPlayer.getX(),
+                        serverPlayer.getY() ,
+                        serverPlayer.getZ(),
+                        1,
 
-                        Math.random() - 0.5,
-                        Math.random() - 0.5,
-                        Math.random() - 0.5);
+                        Math.random()*5 -2.5,
+                        Math.random()*5 -2.5,
+                        Math.random()*5 -2.5,
+                        Math.random()*5 -2.5);
             }
         }
 

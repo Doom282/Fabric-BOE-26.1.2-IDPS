@@ -1,8 +1,10 @@
 package net.doomxd.boe.item.custom;
 
+import net.doomxd.boe.componet.ModComponents;
 import net.doomxd.boe.datagen.ModDamageTypes;
 import net.doomxd.boe.effect.ModEffects;
 import net.doomxd.boe.enchantment.ModEnchantmentEffects;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerPlayer;
@@ -31,7 +33,7 @@ public class ShiftwalkingItem extends Item {
     public ShiftwalkingItem(Properties properties, int tier) {
         super(properties);
         shift = new MobEffectInstance(ModEffects.SHIFTED, 5, tier, true, true);
-        nyoom = new MobEffectInstance(MobEffects.SPEED, 5, 40, false, false);
+        nyoom = new MobEffectInstance(MobEffects.SPEED, 5, 20, false, false);
         jump = new MobEffectInstance(MobEffects.JUMP_BOOST, 5, 1, false, false);
         ouchie = new MobEffectInstance(MobEffects.WITHER, 40, 0, false, false);
         //nyoom = new MobEffectInstance(MobEffects.SPEED, 3, 30, true, false);
@@ -41,6 +43,8 @@ public class ShiftwalkingItem extends Item {
     }
 
     public InteractionResult use(final Level level, final Player player, final InteractionHand hand) {
+        player.getItemInHand(hand).set(ModComponents.STOPWATCH_POS_Y_COMPONENT, player.getY());
+        player.getItemInHand(hand).set(ModComponents.STOPWATCH_POS_Z_COMPONENT, player.getZ());
         player.awardStat(Stats.ITEM_USED.get(this));
         for (int i = 0; i < 18; i++) {
             level.addParticle(ParticleTypes.PORTAL,

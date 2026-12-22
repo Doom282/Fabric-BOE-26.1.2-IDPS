@@ -35,28 +35,37 @@ public class PursuitItem extends Item {
                 {
                     player1.hurtServer(player1.level(), ModDamageTypes.create(player1.level(), ModDamageTypes.FRAY), 3F);
                 }
+                player.playSound(SoundEvents.ENDERMAN_TELEPORT, 1.0F, 1.0F);
                 level.playSound(player, player.getX(), player.getY(), player.getZ(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 1.0F, 1.0F);
                 level.playSound(player, enemy.getX(), enemy.getY(), enemy.getZ(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 1.0F, 1.0F);
-                for(int i = 0; i < 21; ++i) {
-                    level.addParticle(ParticleTypes.PORTAL,
-                            player.getX() + Math.random(),
-                            player.getY() + Math.random(),
-                            player.getZ() + Math.random(),
+                if(player instanceof ServerPlayer serverPlayer)
+                {
+                    for(int i = 0; i < 21; ++i)
+                    {
+                        serverPlayer.level().sendParticles(ParticleTypes.PORTAL,
+                                serverPlayer.getX(),
+                                serverPlayer.getY(),
+                                serverPlayer.getZ(),
+                                1,
 
-                            Math.random() - 0.5,
-                            Math.random() - 0.5,
-                            Math.random() - 0.5);
+                                Math.random() - .5,
+                                Math.random() - .5,
+                                Math.random() - .5,
+                                Math.random() - 0.5);
 
-                    level.addParticle(ParticleTypes.PORTAL,
-                            enemy.getX() + Math.random(),
-                            enemy.getY() + Math.random(),
-                            enemy.getZ() + Math.random(),
+                        serverPlayer.level().sendParticles(ParticleTypes.PORTAL,
+                                enemy.getX(),
+                                enemy.getY(),
+                                enemy.getZ(),
+                                1,
 
-                            Math.random() - 0.5,
-                            Math.random() - 0.5,
-                            Math.random() - 0.5);
+                                Math.random() - .5,
+                                Math.random() - .5,
+                                Math.random() - .5,
+                                Math.random() - 0.5);
+                    }
                 }
-            }
+                }
             player.teleportTo(enemy.getX(), enemy.getY(), enemy.getZ());
             return InteractionResult.SUCCESS;
         }
