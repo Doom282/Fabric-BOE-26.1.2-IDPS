@@ -27,13 +27,13 @@ public class PursuitItem extends Item {
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
         if (player.getLastHurtMob() != null) {
             LivingEntity enemy = player.getLastHurtMob();
-
             if (player.level().dimension() == enemy.level().dimension()) {
                 player.playSound(SoundEvents.ENDERMAN_TELEPORT, 1.0F, 1.0F);
+                player.getCooldowns().addCooldown(player.getItemInHand(hand), 700);
                 player.addEffect(new MobEffectInstance(ModEffects.SHIFTED, 30,0));
                 if(player instanceof ServerPlayer player1)
                 {
-                    player1.hurtServer(player1.level(), ModDamageTypes.create(player1.level(), ModDamageTypes.FRAY), 2.5F);
+                    player1.hurtServer(player1.level(), ModDamageTypes.create(player1.level(), ModDamageTypes.FRAY), 3F);
                 }
                 level.playSound(player, player.getX(), player.getY(), player.getZ(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 1.0F, 1.0F);
                 level.playSound(player, enemy.getX(), enemy.getY(), enemy.getZ(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 1.0F, 1.0F);

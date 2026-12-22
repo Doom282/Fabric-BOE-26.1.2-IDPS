@@ -91,6 +91,7 @@ public class RewindItem extends Item {
             double cos = Math.abs(player.getX());
             double sin = Math.abs(player.getZ());
             player.teleportTo(x, y, z);
+            player.getCooldowns().addCooldown(player.getItemInHand(hand), 100);
             player.addEffect(new MobEffectInstance(ModEffects.SHIFTED, 30,0));
             if(level instanceof ServerLevel serverLevel) {
 

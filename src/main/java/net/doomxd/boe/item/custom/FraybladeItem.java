@@ -15,7 +15,7 @@ public class FraybladeItem extends Item {
     public void hurtEnemy(ItemStack itemStack, LivingEntity mob, LivingEntity attacker) {
         if(mob.hasEffect(ModEffects.SHIFTED) && attacker.hasEffect(ModEffects.SHIFTED))
         {
-            attacker.addEffect(new MobEffectInstance(ModEffects.FRAYING, 200, 3));
+            attacker.addEffect(new MobEffectInstance(ModEffects.FRAYING, 200, 2));
 
             mob.addEffect(new MobEffectInstance(ModEffects.FRAYING, 200, 5));
         }
