@@ -44,6 +44,8 @@ public class ModCreativeModeTabs {
                 output.accept(ModItems.REALM_REWINDER);
                 output.accept(ModItems.REALMBREAKER);
                 output.accept(ModItems.FRAYBLADE);
+                output.accept(ModItems.HARVESTERS_SCYTHE);
+                output.accept(ModItems.REALMDANCER);
                 output.accept(ModItems.WEAVERIPPER);
             }).build());
 

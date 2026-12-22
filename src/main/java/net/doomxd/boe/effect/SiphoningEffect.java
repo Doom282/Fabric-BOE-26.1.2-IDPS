@@ -52,7 +52,7 @@ public class SiphoningEffect extends MobEffect {
             }
 
                 livingEntity.hurtServer(serverLevel, mob.damageSources().magic(), 0.25f*(amplification+1));
-                mob.heal(0.25f*(amplification+1));
+                mob.heal(0.1f*(amplification+1));
             }
         }
         return super.applyEffectTick(serverLevel, mob, amplification);

@@ -25,6 +25,11 @@ public class ModItems {
             "realmbreaker",properties -> new RealmbreakerItem(ModToolMaterials.REALMGLASS_TOOL_MATERIAL,14.0F, -3.5F, properties));
     public static final Item FRAYBLADE= registerItem(
             "frayblade",properties -> new FraybladeItem(properties.sword(ModToolMaterials.REALMGLASS_TOOL_MATERIAL,8.5F, -2.4F)));
+    public static final Item HARVESTERS_SCYTHE= registerItem(
+            "harvesters_scythe",properties -> new SiphoningItem(properties.sword(ModToolMaterials.REALMGLASS_TOOL_MATERIAL,8.5F, -2.4F), 1));
+    public static final Item REALMDANCER= registerItem(
+            "realmdancer",properties -> new ShiftwalkingItem(properties.sword(ModToolMaterials.REALMGLASS_TOOL_MATERIAL,8.5F, -2.4F), 1));
+
 
     public static final Item LESOLITE = registerItem("lesolite", Item::new);
     public static final Item WEAVERIPPER = registerItem("weaveripper", PursuitItem::new);

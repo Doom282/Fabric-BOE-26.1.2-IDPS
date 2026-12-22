@@ -39,7 +39,9 @@ public class ModItemTagsProvider extends FabricTagsProvider.ItemTagsProvider {
                 .add(ModItems.getRK(ModItems.REALMBREAKER));
 
         tag(ItemTags.SWORDS)
-        .add(ModItems.getRK(ModItems.FRAYBLADE));
+                .add(ModItems.getRK(ModItems.FRAYBLADE))
+                .add(ModItems.getRK(ModItems.REALMDANCER))
+                .add(ModItems.getRK(ModItems.HARVESTERS_SCYTHE));
 
         tag(ItemTags.PLANKS)
                 .add(ModItems.getRK(ModBlocks.ELSEWHERE_WOOD_PLANKS.asItem()))
