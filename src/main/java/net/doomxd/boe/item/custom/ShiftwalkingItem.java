@@ -32,7 +32,7 @@ public class ShiftwalkingItem extends Item {
 
     public ShiftwalkingItem(Properties properties, int tier) {
         super(properties);
-        shift = new MobEffectInstance(ModEffects.SHIFTED, 5, tier, true, true);
+        shift = new MobEffectInstance(ModEffects.SHIFTED, -1, tier, true, true);
         nyoom = new MobEffectInstance(MobEffects.SPEED, 5, 20, false, false);
         jump = new MobEffectInstance(MobEffects.JUMP_BOOST, 5, 1, false, false);
         ouchie = new MobEffectInstance(MobEffects.WITHER, 40, 0, false, false);
@@ -43,6 +43,7 @@ public class ShiftwalkingItem extends Item {
     }
 
     public InteractionResult use(final Level level, final Player player, final InteractionHand hand) {
+        player.addEffect(shift);
         player.getItemInHand(hand).set(ModComponents.STOPWATCH_POS_Y_COMPONENT, player.getY());
         player.getItemInHand(hand).set(ModComponents.STOPWATCH_POS_Z_COMPONENT, player.getZ());
         player.awardStat(Stats.ITEM_USED.get(this));
@@ -66,11 +67,12 @@ public class ShiftwalkingItem extends Item {
 
     public ItemStack finishUsingItem(final ItemStack itemStack, final Level level, final LivingEntity entity) {
         this.stopUsing(entity);
-        entity.addEffect(shift);
+        entity.removeEffect(ModEffects.SHIFTED);
         entity.addEffect(nyoom);
         entity.addEffect(jump);
         entity.addEffect(ouchie);
         //entity.addEffect(nyoom);
+
         for (int i = 0; i < 18; i++) {
             level.addParticle(ParticleTypes.PORTAL,
                     entity.getX() + Math.random(),
@@ -89,7 +91,7 @@ public class ShiftwalkingItem extends Item {
 
     public boolean releaseUsing(final ItemStack itemStack, final Level level, final LivingEntity entity, final int remainingTime) {
         this.stopUsing(entity);
-        entity.addEffect(shift);
+        entity.removeEffect(ModEffects.SHIFTED);
         entity.addEffect(nyoom);
         entity.addEffect(jump);
         entity.addEffect(ouchie);
@@ -103,6 +105,9 @@ public class ShiftwalkingItem extends Item {
                     Math.random() - 0.5,
                     Math.random() - 0.5);
         }
+        if(entity instanceof ServerPlayer player) {
+            player.getCooldowns().addCooldown(itemStack, 60);
+        }
         entity.playSound(SoundEvents.ENDERMAN_TELEPORT, 1.0F, 1.0F);
         level.playSound(entity, entity.getX(), entity.getY(), entity.getZ(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 1.0F, 1.0F);
 
@@ -110,7 +115,7 @@ public class ShiftwalkingItem extends Item {
     }
 
     private void stopUsing(final LivingEntity entity) {
-        entity.addEffect(shift);
+        entity.removeEffect(ModEffects.SHIFTED);
         entity.addEffect(nyoom);
         entity.addEffect(jump);
         entity.addEffect(ouchie);
@@ -119,7 +124,6 @@ public class ShiftwalkingItem extends Item {
 
     @Override
     public void onUseTick(Level level, LivingEntity entity, ItemStack itemStack, int ticksRemaining) {
-        entity.addEffect(shift);
         entity.addEffect(nyoom);
         entity.addEffect(jump);
         entity.addEffect(ouchie);

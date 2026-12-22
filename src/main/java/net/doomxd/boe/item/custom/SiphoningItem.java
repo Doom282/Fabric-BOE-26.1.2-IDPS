@@ -99,6 +99,9 @@ public class SiphoningItem extends Item {
         entity.playSound(SoundEvents.ENDERMAN_SCREAM, 1.0F, 1.0F);
         level.playSound(entity, entity.getX(), entity.getY(), entity.getZ(), SoundEvents.ENDERMAN_SCREAM, SoundSource.PLAYERS, 1.0F, 1.0F);
         entity.removeEffect(ModEffects.SIPHONING);
+        if(entity instanceof ServerPlayer player) {
+            player.getCooldowns().addCooldown(itemStack, 240);
+        }
         return true;
     }
 

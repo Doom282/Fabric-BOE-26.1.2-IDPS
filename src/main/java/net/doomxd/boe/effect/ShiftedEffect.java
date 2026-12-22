@@ -39,6 +39,7 @@ public class ShiftedEffect extends MobEffect {
 
     @Override
     public boolean applyEffectTick(ServerLevel serverLevel, LivingEntity mob, int amplification) {
+        mob.removeEffect(ModEffects.OPENED_EYES);
         mob.setAttached(ModAttachments.IS_SHIFTED, true);
         if(mob instanceof ServerPlayer player)
         {
