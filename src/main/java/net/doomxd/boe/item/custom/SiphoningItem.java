@@ -41,6 +41,7 @@ public class SiphoningItem extends Item {
 
     public InteractionResult use(final Level level, final Player player, final InteractionHand hand) {
         player.addEffect(siphon);
+        player.getCooldowns().addCooldown(player.getItemInHand(hand), 240);
         player.awardStat(Stats.ITEM_USED.get(this));
         for (int i = 0; i < 18; i++) {
             level.addParticle(ParticleTypes.PORTAL,

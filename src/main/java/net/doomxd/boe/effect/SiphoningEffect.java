@@ -1,8 +1,11 @@
 package net.doomxd.boe.effect;
 
+import net.doomxd.boe.datagen.ModDamageTypes;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.Entity;
@@ -40,20 +43,30 @@ public class SiphoningEffect extends MobEffect {
         {
             if(entity instanceof LivingEntity livingEntity)
             {
-                for(int i = 0; i < 21; ++i) {
-                serverLevel.addParticle(ParticleTypes.TRIAL_OMEN,
-                        livingEntity.getX() + Math.random(),
-                        livingEntity.getY() + Math.random(),
-                        livingEntity.getZ() + Math.random(),
+                for(int i = 0; i < 5; ++i) {
+                    serverLevel.sendParticles(ParticleTypes.TRIAL_OMEN,
+                            livingEntity.getX(),
+                            livingEntity.getY() ,
+                            livingEntity.getZ(),
+                            1,
 
-                        Math.random() - 0.5,
-                        Math.random() - 0.5,
-                        Math.random() - 0.5);
-            }
+                            Math.random()*5 -2.5,
+                            Math.random()*5 -2.5,
+                            Math.random()*5 -2.5,
+                            Math.random()*5 -2.5);
+                }
+                livingEntity.hurtServer(serverLevel, ModDamageTypes.create(entity.level(), ModDamageTypes.FRAY), 0.25f*(amplification+1));
+                if(mob.getHealth()<=15- 0.1f*(amplification+1))
+                {
 
-                livingEntity.hurtServer(serverLevel, mob.damageSources().magic(), 0.25f*(amplification+1));
-                mob.heal(0.1f*(amplification+1));
+                    mob.heal(0.1f*(amplification+1));
+                }
             }
+        }
+        if(!entities.isEmpty())
+        {
+            serverLevel.playSound(null, mob.getX(), mob.getY(), mob.getZ(), SoundEvents.SOUL_ESCAPE, SoundSource.PLAYERS, 0.5F, 1F);
+
         }
         return super.applyEffectTick(serverLevel, mob, amplification);
     }

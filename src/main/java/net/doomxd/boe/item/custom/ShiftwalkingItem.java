@@ -44,6 +44,7 @@ public class ShiftwalkingItem extends Item {
 
     public InteractionResult use(final Level level, final Player player, final InteractionHand hand) {
         player.addEffect(shift);
+        player.getCooldowns().addCooldown(player.getItemInHand(hand), 30);
         player.getItemInHand(hand).set(ModComponents.STOPWATCH_POS_Y_COMPONENT, player.getY());
         player.getItemInHand(hand).set(ModComponents.STOPWATCH_POS_Z_COMPONENT, player.getZ());
         player.awardStat(Stats.ITEM_USED.get(this));
@@ -108,6 +109,7 @@ public class ShiftwalkingItem extends Item {
         if(entity instanceof ServerPlayer player) {
             player.getCooldowns().addCooldown(itemStack, 60);
         }
+        entity.addEffect(new MobEffectInstance(MobEffects.STRENGTH, 50, 1, false, true));
         entity.playSound(SoundEvents.ENDERMAN_TELEPORT, 1.0F, 1.0F);
         level.playSound(entity, entity.getX(), entity.getY(), entity.getZ(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 1.0F, 1.0F);
 
