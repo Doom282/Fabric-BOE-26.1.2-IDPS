@@ -35,6 +35,12 @@ public class ModComponents {
 			DataComponentType.<Double>builder().persistent(Codec.DOUBLE).networkSynchronized(ByteBufCodecs.DOUBLE).build()
 	);
 
+	public static final DataComponentType<Double> SCYTHE_COOLDOWN_COMPONET = Registry.register(
+			BuiltInRegistries.DATA_COMPONENT_TYPE,
+			BeyondOnesEyes.id("scythe_cooldown_component"),
+			DataComponentType.<Double>builder().persistent(Codec.DOUBLE).networkSynchronized(ByteBufCodecs.DOUBLE).build()
+	);
+
 
 	public static final DataComponentType<Integer> STOPWATCH_POS_DIM_COMPONENT = Registry.register(
 			BuiltInRegistries.DATA_COMPONENT_TYPE,

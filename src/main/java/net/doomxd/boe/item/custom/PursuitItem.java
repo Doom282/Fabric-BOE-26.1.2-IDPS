@@ -66,6 +66,7 @@ public class PursuitItem extends Item {
                     }
                 }
                 }
+            player.resetFallDistance();
             player.teleportTo(enemy.getX(), enemy.getY(), enemy.getZ());
             return InteractionResult.SUCCESS;
         }

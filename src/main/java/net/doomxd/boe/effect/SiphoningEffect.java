@@ -43,7 +43,7 @@ public class SiphoningEffect extends MobEffect {
         {
             if(entity instanceof LivingEntity livingEntity)
             {
-                for(int i = 0; i < 5; ++i) {
+                for(int i = 0; i < 2; ++i) {
                     serverLevel.sendParticles(ParticleTypes.TRIAL_OMEN,
                             livingEntity.getX(),
                             livingEntity.getY() ,
@@ -56,7 +56,7 @@ public class SiphoningEffect extends MobEffect {
                             Math.random()*5 -2.5);
                 }
                 livingEntity.hurtServer(serverLevel, ModDamageTypes.create(entity.level(), ModDamageTypes.FRAY), 0.25f*(amplification+1));
-                if(mob.getHealth()<=15- 0.1f*(amplification+1))
+                if(mob.getHealth()<=12 - 0.1f*(amplification+1))
                 {
 
                     mob.heal(0.1f*(amplification+1));

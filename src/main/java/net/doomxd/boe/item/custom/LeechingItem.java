@@ -1,5 +1,6 @@
 package net.doomxd.boe.item.custom;
 
+import net.doomxd.boe.componet.ModComponents;
 import net.doomxd.boe.datagen.ModDamageTypes;
 import net.doomxd.boe.effect.ModEffects;
 import net.minecraft.core.particles.ParticleTypes;
@@ -17,27 +18,31 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemUtils;
+import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 
 public class LeechingItem extends Item {
-    MobEffectInstance siphon;
-    MobEffectInstance siphon2;
 
+    int tier;
     public LeechingItem(Properties properties, int tier) {
         super(properties);
-        siphon = new MobEffectInstance(ModEffects.SIPHONING, 60, tier, true, true);
+        this.tier = tier;
 
         //nyoom = new MobEffectInstance(MobEffects.SPEED, 3, 30, true, false);
     }
 
     public InteractionResult use(final Level level, final Player player, final InteractionHand hand) {
-        player.addEffect(siphon);
-        player.getCooldowns().addCooldown(player.getItemInHand(hand), 99999999);
+        if(player instanceof ServerPlayer serverPlayer)
+        {
+            serverPlayer.addEffect(new MobEffectInstance(ModEffects.SIPHONING, 60, tier, true, true));
+            serverPlayer.getItemInHand(hand).set(ModComponents.SCYTHE_COOLDOWN_COMPONET, 1000.0);
+        }
+        player.getCooldowns().addCooldown(player.getItemInHand(hand), 1000);
         player.playSound(SoundEvents.ENDERMAN_SCREAM, 1.0F, 1.0F);
         level.playSound(player, player.getX(), player.getY(), player.getZ(), SoundEvents.ENDERMAN_SCREAM, SoundSource.PLAYERS, 1.0F, 1.0F);
-
-        return ItemUtils.startUsingInstantly(level, player, hand);
+        return InteractionResult.SUCCESS;
     }
+
 
     @Override
     public void hurtEnemy(ItemStack itemStack, LivingEntity mob, LivingEntity attacker) {
@@ -46,14 +51,21 @@ public class LeechingItem extends Item {
             {
                 attacker.hurtServer(serverLevel, ModDamageTypes.create(serverLevel, ModDamageTypes.FRAY), 2f);
             }
-            if(attacker instanceof ServerPlayer serverPlayer)
+            if(attacker instanceof ServerPlayer serverPlayer && serverPlayer.getCooldowns().getCooldownPercent(itemStack, 0f)!= 0)
             {
-                float hp= serverPlayer.getHealth();
-                serverPlayer.getCooldowns().addCooldown(itemStack, (int) hp*20);
+                if(itemStack.get(ModComponents.SCYTHE_COOLDOWN_COMPONET)==null)
+                {
+                    itemStack.set(ModComponents.SCYTHE_COOLDOWN_COMPONET, 1000.0);
+                }
+
+                float cool = (float) (serverPlayer.getCooldowns().getCooldownPercent(itemStack, 0f)*itemStack.get(ModComponents.SCYTHE_COOLDOWN_COMPONET));
+                serverPlayer.getCooldowns().removeCooldown(serverPlayer.getCooldowns().getCooldownGroup(itemStack));
+                int newcool = (int) (3*(cool/4));
+                itemStack.set(ModComponents.SCYTHE_COOLDOWN_COMPONET, (double) newcool);
+                serverPlayer.getCooldowns().addCooldown(itemStack,newcool);
+
             }
 
     }
-
-    //livingEntity.addEffect(nyoom);
 }
 
