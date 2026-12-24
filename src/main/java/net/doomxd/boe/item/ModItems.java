@@ -35,14 +35,14 @@ public class ModItems {
 
 
     public static final Item LESOLITE = registerItem("lesolite", Item::new);
-    public static final Item WEAVERIPPER = registerItem("weaveripper", PursuitItem::new);
+    public static final Item WEAVERIPPER = registerItem("weaveripper", properties -> new PursuitItem(properties.stacksTo(1)));
     public static final Item FRAYGLASS_SHARD = registerItem("frayglass_shard", properties -> new FrayglassItem(properties, 120));
     public static final Item FRAYGLASS= registerItem("frayglass", properties -> new FrayglassItem(properties, 500));
     public static final Item ELSEWHERE_GLASS_SHARD = registerItem("elsewhere_glass_shard", properties -> new ElsewhereglassItem(properties, 120));
     public static final Item ELSEWHERE_GLASS = registerItem("elsewhere_glass", properties -> new ElsewhereglassItem(properties, 500));
     public static final Item REALMGLASS_SHARD = registerItem("realmglass_shard", properties -> new RealmglassItem(properties, 120));
     public static final Item REALMGLASS= registerItem("realmglass", properties -> new RealmglassItem(properties, 500));
-    public static final Item REALM_REWINDER= registerItem("realm_rewinder", RewindItem::new);
+    public static final Item REALM_REWINDER= registerItem("realm_rewinder", properties -> new RewindItem(properties.stacksTo(1)));
     public static final Item LESOLITE_POOR_LENS = registerItem("lesolite_poor_lens", properties -> new LenseItem(properties.component(DataComponents.USE_EFFECTS, new UseEffects(true, false, 1.0F)).durability(32), 1));
 
 
