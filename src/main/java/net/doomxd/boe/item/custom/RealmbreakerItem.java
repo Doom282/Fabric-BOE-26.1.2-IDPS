@@ -37,8 +37,8 @@ public class RealmbreakerItem extends AxeItem {
         if(!sameShift) {
             if(!entityShifted && playerShifted && attacker.getItemInHand(InteractionHand.MAIN_HAND).is(ModItems.REALMBREAKER)) {
                 ShiftedEffect.clearShifted(attacker);
-                attacker.addEffect(new MobEffectInstance(ModEffects.FRAYING, 200, 4));
-                mob.addEffect(new MobEffectInstance(ModEffects.FRAYING, 200, 4 ));
+                attacker.addEffect(new MobEffectInstance(ModEffects.FRAYING, 70, 4));
+                mob.addEffect(new MobEffectInstance(ModEffects.FRAYING, 70, 4 ));
                 attacker.playSound(SoundEvents.ENDERMAN_TELEPORT, 1.0F, 1.0F);
                 attacker.level().playSound(attacker, attacker.getX(), attacker.getY(), attacker.getZ(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 1.0F, 1.0F);
                 for(int i = 0; i < 21; ++i) {

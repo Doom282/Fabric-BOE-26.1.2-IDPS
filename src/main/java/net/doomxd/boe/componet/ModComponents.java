@@ -41,6 +41,18 @@ public class ModComponents {
 			DataComponentType.<Double>builder().persistent(Codec.DOUBLE).networkSynchronized(ByteBufCodecs.DOUBLE).build()
 	);
 
+	public static final DataComponentType<Double> DANCER_HOLDING_TIME_COMPONET = Registry.register(
+			BuiltInRegistries.DATA_COMPONENT_TYPE,
+			BeyondOnesEyes.id("dancer_holding_time_component"),
+			DataComponentType.<Double>builder().persistent(Codec.DOUBLE).networkSynchronized(ByteBufCodecs.DOUBLE).build()
+	);
+
+	public static final DataComponentType<Double> DANCER_RISK_COMPONET = Registry.register(
+			BuiltInRegistries.DATA_COMPONENT_TYPE,
+			BeyondOnesEyes.id("dancer_risk_component"),
+			DataComponentType.<Double>builder().persistent(Codec.DOUBLE).networkSynchronized(ByteBufCodecs.DOUBLE).build()
+	);
+
 
 	public static final DataComponentType<Integer> STOPWATCH_POS_DIM_COMPONENT = Registry.register(
 			BuiltInRegistries.DATA_COMPONENT_TYPE,

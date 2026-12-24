@@ -29,7 +29,7 @@ public class ModItems {
     public static final Item FRAYBLADE= registerItem(
             "frayblade",properties -> new FraybladeItem(properties.sword(ModToolMaterials.REALMGLASS_TOOL_MATERIAL,8.5F, -2.4F)));
     public static final Item HARVESTERS_SCYTHE= registerItem(
-            "harvesters_scythe",properties -> new LeechingItem(properties.component(DataComponents.USE_EFFECTS, new UseEffects(true, false, 1.0F)).sword(ModToolMaterials.REALMGLASS_TOOL_MATERIAL,7F, -2.4F), 4));
+            "harvesters_scythe",properties -> new LeechingItem(properties.component(DataComponents.USE_EFFECTS, new UseEffects(true, false, 1.0F)).sword(ModToolMaterials.REALMGLASS_TOOL_MATERIAL,7F, -2.4F), 0));
     public static final Item REALMDANCER= registerItem(
             "realmdancer",properties -> new ShiftwalkingItem(properties.component(DataComponents.USE_EFFECTS, new UseEffects(true, false, 1.0F)).sword(ModToolMaterials.REALMGLASS_TOOL_MATERIAL,8.5F, -2.4F), 1));
 
